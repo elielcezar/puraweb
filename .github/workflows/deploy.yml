@@ -42,7 +42,22 @@ jobs:
           chmod 600 ~/.ssh/config
 
       - name: Deploy via rsync para Hostgator
+        # A senha vai por variável de ambiente (sshpass -e): colada no comando
+        # entre aspas, quebrava com caracteres como ' ou ` e aparecia na lista
+        # de processos do runner
+        env:
+          SSHPASS: ${{ secrets.HOSTGATOR_SSH_PASSWORD }}
         run: |
-          sshpass -p '${{ secrets.HOSTGATOR_SSH_PASSWORD }}' rsync -avz --delete \
+          status=0
+          sshpass -e rsync -avz --delete \
             -e "ssh -p ${{ secrets.HOSTGATOR_SSH_PORT || 22 }} -o StrictHostKeyChecking=no -o KexAlgorithms=+diffie-hellman-group-exchange-sha256" \
-            out/ ${{ secrets.HOSTGATOR_SSH_USERNAME }}@${{ secrets.HOSTGATOR_SSH_HOST }}:${{ secrets.HOSTGATOR_DEPLOY_PATH }}/
+            out/ ${{ secrets.HOSTGATOR_SSH_USERNAME }}@${{ secrets.HOSTGATOR_SSH_HOST }}:${{ secrets.HOSTGATOR_DEPLOY_PATH }}/ || status=$?
+          # Os códigos do sshpass aparecem no resumo do Actions sem abrir o log
+          case $status in
+            0) ;;
+            5) echo "::error::Senha recusada pelo servidor (sshpass 5). Confira o secret HOSTGATOR_SSH_PASSWORD." ;;
+            6) echo "::error::Chave do host desconhecida (sshpass 6)." ;;
+            255) echo "::error::Falha na conexão SSH (255). Confira host, porta e se o SSH está ativo no cPanel." ;;
+            *) echo "::error::rsync/sshpass terminou com código $status." ;;
+          esac
+          exit $status

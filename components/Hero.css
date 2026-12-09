@@ -1,0 +1,226 @@
+/*
+ * Hero — mesma grade do hero do elielcezar.com, na identidade da Pura Web:
+ * fundo escuro com brilho verde (o mesmo da imagem de compartilhamento),
+ * Pacifico + Oswald nos títulos e verde neon como cor de destaque.
+ */
+
+.pw-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b0f19;
+  color: #fff;
+}
+
+.pw-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 60% at 90% 0%, hsl(var(--neongreen) / 0.22), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, hsl(220 70% 45% / 0.18), transparent 70%);
+}
+
+.pw-hero-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  /* O header é fixo e flutua sobre o topo da seção */
+  padding: 132px 24px 72px;
+  display: grid;
+  gap: 32px;
+}
+
+/* Desktop: o título ocupa as duas colunas; os prints ficam embaixo, à direita */
+@media (min-width: 1024px) {
+  .pw-hero-inner {
+    padding-top: 160px;
+    padding-bottom: 96px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "text visual"
+      "stats visual";
+    column-gap: 64px;
+    row-gap: 32px;
+    align-items: center;
+  }
+
+  .pw-hero-title { grid-area: title; }
+  .pw-hero-text { grid-area: text; }
+  .pw-hero-visual { grid-area: visual; }
+  .pw-hero-stats { grid-area: stats; align-self: start; }
+}
+
+.pw-hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pw-hero-title-script {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.5;
+  color: hsl(var(--neongreen));
+}
+
+.pw-hero-title-main {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(46px, 7.2vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.pw-hero-accent {
+  color: hsl(var(--neongreen));
+}
+
+.pw-hero-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pw-hero-lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #c3cad6;
+}
+
+.pw-hero-lead strong {
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .pw-hero-lead {
+    font-size: 18px;
+  }
+}
+
+.pw-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Dois prints em janela: o da frente e outro atrás, girado, no canto */
+.pw-hero-visual {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  /* O título aqui ocupa a largura toda numa linha só; sem a margem negativa
+     do site pessoal, o canto girado do print não encosta nele */
+  margin: 24px 0 0 0;
+  padding-right: 10%;
+  padding-bottom: 12%;
+  transform: rotate(7deg);
+}
+
+@media (max-width: 767px) {
+  .pw-hero-visual {
+    display: none;
+  }
+}
+
+.pw-hero-window {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1a2130;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+.pw-hero-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 600;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pw-hero-window-back {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  transform: rotate(3deg);
+}
+
+.pw-hero-window-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.pw-hero-window-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #333c4f;
+}
+
+.pw-hero-window-bar span:first-child {
+  background: hsl(var(--neongreen));
+}
+
+.pw-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.pw-hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pw-hero-stat-value {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.1;
+}
+
+.pw-hero-stat-small {
+  font-size: 20px;
+  color: #9aa3b2;
+}
+
+/* Fotos, nota e estrelas na mesma linha; o rótulo fica embaixo */
+.pw-hero-stat-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pw-hero-stat-people {
+  display: block;
+  width: 84px;
+  height: auto;
+}
+
+.pw-hero-stat-label {
+  font-size: 15px;
+  color: #9aa3b2;
+}
+
+.pw-hero-stars {
+  display: flex;
+  gap: 2px;
+  color: #fbbf24;
+}

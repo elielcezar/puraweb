@@ -6,7 +6,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Prevention from "@/components/Prevention";
 import Footer from "@/components/Footer";
 import Features from "@/components/Features";
-import Services from "@/components/Services";
+import Portfolio from "@/components/Portfolio/Portfolio";
 import Numbers from "@/components/Numbers";
 import FAQ from "@/components/FAQ";
 
@@ -19,7 +19,7 @@ export default function Home() {
         <WhyChooseUs />                 
         <Features />          
         <Prevention />
-        <Services />
+        <Portfolio />
         <Numbers />                         
         <Testimonials />
         <FAQ />             

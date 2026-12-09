@@ -1,3 +1,4 @@
+import { WHATSAPP_URL } from "@/lib/contact";
 import { Phone, Mail } from "lucide-react";
 
 const Footer = () => {
@@ -8,7 +9,7 @@ const Footer = () => {
 
                 <img
                     src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`}
-                    alt="NotebookExpert"
+                    alt="Pura Web"
                     width="250"
                     height="95"
                     className="portrait:w-[170px] portrait:h-[75px]"
@@ -32,8 +33,8 @@ const Footer = () => {
 
             </div>
 
-            <div className="btn-circle">
-                <a href="https://wa.me/554199631609" target="_blank" rel="noopener noreferrer">
+            <div className="btn-circle" data-wa-local="botao-flutuante">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
                     <i className="fab fa-whatsapp text-4xl"></i>
                 </a>
             </div>

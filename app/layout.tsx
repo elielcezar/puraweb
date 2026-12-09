@@ -3,6 +3,7 @@ import Script from 'next/script'
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import WhatsappTracking from "@/components/WhatsappTracking";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Pura Web",
     images: [
       {
-        url: "/og.png",
+        url: "/og-v2.jpg",
         width: 1200,
         height: 630,
         alt: "Pura Web - Sites Profissionais e Landing Pages",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sites Profissionais e Landing Pages | Pura Web Agência Digital",
     description: "Tenha um site ultra rápido para sua empresa por apenas R$ 490. Landing pages e sites institucionais otimizados para vendas. Pagamento facilitado em 12x!",
-    images: ["/og.png"],
+    images: ["/og-v2.jpg"],
   },
 
   // Robots
@@ -61,6 +62,25 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Pura Web",
+  description: "Agência de Curitiba especializada em sites profissionais, landing pages e lojas virtuais para pequenas empresas.",
+  url: "https://puraweb.com.br",
+  logo: "https://puraweb.com.br/logo-color.png",
+  image: "https://puraweb.com.br/og-v2.jpg",
+  telephone: "+55-41-99963-1609",
+  email: "contato@puraweb.com.br",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Curitiba",
+    addressRegion: "PR",
+    addressCountry: "BR",
+  },
+  areaServed: "BR",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -69,13 +89,6 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        {/* Preload da imagem crítica do Hero (LCP) */}
-        <link
-          rel="preload"
-          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/burst.webp`}
-          as="image"
-          fetchPriority="high"
-        />
         {/* Font Awesome */}
         <link
           rel="stylesheet"
@@ -84,44 +97,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
           referrerPolicy="no-referrer"
         />
-        {/* Structured Data */}
+        {/* Dado estruturado */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "name": "Notebook Expert",
-              "description": "A melhor de Curitiba em conserto de notebooks, com atendimento personalizado e garantia total. 16 anos de experiência.",
-              "image": "/clients/notebookexpert/logo.webp",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Curitiba",
-                "addressRegion": "PR",
-                "addressCountry": "BR"
-              },
-              "telephone": "+55-41-99887-0606",
-              "priceRange": "$$",
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday"
-                ],
-                "opens": "08:00",
-                "closes": "18:00"
-              },
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "150"
-              }
-            })
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className={inter.className}>
@@ -138,6 +117,7 @@ export default function RootLayout({
             gtag('config', 'G-2K60RR663P');
           `}
         </Script>
+        <WhatsappTracking />
         <Providers>
           {children}
         </Providers>

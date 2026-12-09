@@ -1,0 +1,273 @@
+/* Modal do portfólio — portado do elielcezar.com */
+
+.pf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.pf-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(11 15 25 / 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.pf-modal-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1400px;
+  max-height: 95vh;
+  border-radius: 24px;
+  background: #fff;
+  color: hsl(var(--deepgray));
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  animation: pf-modal-in 0.3s ease-out;
+}
+
+@keyframes pf-modal-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-modal-dialog { animation: none; }
+}
+
+.pf-modal-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: hsl(var(--neongreen));
+  color: #0b0f19;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pf-modal-close:hover {
+  background: #0b0f19;
+  color: #fff;
+}
+
+.pf-modal-close:focus-visible {
+  outline: 2px solid #0b0f19;
+  outline-offset: 2px;
+}
+
+.pf-modal-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+}
+
+/* Coluna 1 - galeria */
+.pf-modal-gallery {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  background: #f1f3f6;
+}
+
+.pf-modal-gallery-single {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.pf-modal-image-link {
+  display: flex;
+  transition: opacity 0.3s;
+}
+
+.pf-modal-image-link:hover {
+  opacity: 0.9;
+}
+
+.pf-modal-gallery img {
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pf-modal-carousel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pf-modal-viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
+.pf-modal-container {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+.pf-modal-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-modal-controls {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgb(11 15 25 / 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.pf-modal-controls > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.pf-modal-controls > button:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.pf-modal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.pf-modal-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.4);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.pf-modal-dot:hover {
+  background: rgb(255 255 255 / 0.7);
+}
+
+.pf-modal-dot.active {
+  background: hsl(var(--neongreen));
+}
+
+/* Coluna 2 - conteúdo */
+.pf-modal-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 50%;
+  min-width: 0;
+  overflow: auto;
+}
+
+.pf-modal-info-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 36px;
+}
+
+.pf-modal-info h3 {
+  margin: 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: hsl(var(--deepgray));
+}
+
+.pf-modal-content {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #4a5363;
+}
+
+.pf-modal-content p {
+  margin: 0 0 0.75rem;
+}
+
+.pf-modal-content p:last-child {
+  margin-bottom: 0;
+}
+
+.pf-modal-content b,
+.pf-modal-content strong {
+  font-weight: 700;
+  color: hsl(var(--deepgray));
+}
+
+.pf-modal-link {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.pf-modal-link:hover {
+  background: hsl(var(--deepgray));
+  color: #fff;
+}
+
+/* Telas em modo retrato: empilha as colunas */
+@media (orientation: portrait) {
+  .pf-modal-body {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .pf-modal-gallery,
+  .pf-modal-info {
+    width: 100%;
+  }
+
+  .pf-modal-gallery img {
+    max-height: 40vh;
+  }
+
+  .pf-modal-info-inner {
+    padding: 24px;
+  }
+}

@@ -1,7 +1,8 @@
 'use client';
+import { WHATSAPP_URL } from "@/lib/contact";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Menu, SquareUserRound, HelpCircle, X, SquarePen, Send} from "lucide-react";
+import { Menu, SquareUserRound, X, SquarePen, Send, BriefcaseBusiness } from "lucide-react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { scrollToSection} from "@/utils/helpers";
@@ -62,7 +63,7 @@ const Header = () => {
             <div className="landscape:w-[20%]">
               <img 
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`}
-                alt="Logo" 
+                alt="Pura Web" 
                 width="121" 
                 height="57" 
                 className="mt-[-16px] portrait:w-[100px] portrait:h-[47px] portrait:ml-[-10px]"              
@@ -73,9 +74,9 @@ const Header = () => {
               <Link href="#" onClick={() => scrollToSection('#sobre', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">      
                 Quem Somos
               </Link>
-              {/*<Link href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/modelos`} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase">      
-                Nossos Sites
-              </Link> */ }           
+              <Link href="#" onClick={() => scrollToSection('#portfolio', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">
+                Portfólio
+              </Link>
               <Link href="#" onClick={() => scrollToSection('#faq', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">      
                 Como Funciona?
               </Link>                                      
@@ -84,7 +85,7 @@ const Header = () => {
               </Link>                                      
             </nav>          
             <div className="landscape:w-[20%] flex justify-end">
-              <Link href="https://wa.me/554199631609" target="_blank" rel="noopener noreferrer" className="landscape:w-[210px] flex items-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
+              <Link href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="landscape:w-[210px] flex items-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
                 Orçamento Rápido <Send className="w-5 h-5 portrait:hidden" />
               </Link>
             </div>
@@ -120,7 +121,8 @@ const Header = () => {
               <aside
                 className={`fixed left-0 top-0 bottom-0 w-[85vw] min-w-[280px] bg-background shadow-xl z-[210] flex flex-col overflow-y-auto ${isClosing ? "drawer-slide-out" : "drawer-slide-in"}`}
                 role="dialog"
-                style={{ 
+                data-wa-local="menu-mobile"
+                style={{
                   backgroundImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/mobile-menu-texture.png)`,
                   backgroundSize: '100% auto',
                   backgroundPosition: 'bottom left',
@@ -130,7 +132,7 @@ const Header = () => {
                 aria-label="Menu de navegação"
               >
                 <div className="bg-deepgray flex items-center justify-center h-[140px] mb-2 border-b-[15px] border-neongreen">
-                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`} alt="Logo" width="121" height="57" className="w-[121px] h-[57px] mt-[-10px]" />
+                  <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`} alt="Pura Web" width="121" height="57" className="w-[121px] h-[57px] mt-[-10px]" />
                 </div>
                 <nav className="flex flex-col gap-1">
                   <Link
@@ -140,13 +142,13 @@ const Header = () => {
                     <SquareUserRound className="w-5 h-5" />
                     Quem Somos
                   </Link>
-                  {/*<Link
-                    href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/sobre`}
-                    className="text-foreground hover:text-neongreen font-semibold py-3 px-6 rounded-md hover:bg-muted transition-colors uppercase text-sm"
-                    onClick={handleCloseDrawer}
+                  <Link
+                    href="#" onClick={() => {scrollToSection('#portfolio', 50); handleCloseDrawer()}}
+                    className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
                   >
-                    Nossos Sites
-                  </Link>*/}
+                    <BriefcaseBusiness className="w-5 h-5" />
+                    Portfólio
+                  </Link>
                   <Link
                     href="#" onClick={() => {scrollToSection('#faq', 50); handleCloseDrawer()}} 
                     className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
@@ -163,7 +165,7 @@ const Header = () => {
                   </Link>
 
                   <Link 
-                    href="https://wa.me/554199631609" 
+                    href={WHATSAPP_URL} 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"

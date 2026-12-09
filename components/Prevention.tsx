@@ -1,4 +1,5 @@
 'use client';
+import { WHATSAPP_URL } from "@/lib/contact";
 import { ShieldCheck, TrendingUp, DollarSign, Database, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -7,7 +8,7 @@ const Prevention = () => {
  
 
   return (
-    <section className="pt-20 bg-background portrait:pt-12">
+    <section className="pt-20 bg-background portrait:pt-12" data-wa-local="modelos">
       <div className="container mx-auto portrait:px-0">
 
 
@@ -34,7 +35,7 @@ const Prevention = () => {
                 <span>Ver todos os modelos</span>
               </a>*/}
 
-              <a  href="https://wa.me/554199631609" target="_blank" rel="noopener noreferrer" className="bg-transparent text-neongreen border-2 border-neongreen py-4 px-4 btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
+              <a  href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-transparent text-neongreen border-2 border-neongreen py-4 px-4 btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
                 <i className="fab fa-whatsapp text-2xl"></i>
                 <span>Solicite uma simulação GRÁTIS!</span>
               </a>

@@ -273,3 +273,45 @@ All colors MUST be HSL.
   width: 100%;  
   background: linear-gradient(0deg,rgba(255, 255, 255, 1) 10%, rgba(255, 255, 255, 0) 100%);
 }
+/* Botões em pílula do hero e do portfólio. Texto escuro sobre o verde: o
+   branco sobre o verde neon não tem contraste suficiente. */
+.pw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pw-btn:focus-visible {
+  outline: 2px solid hsl(var(--neongreen));
+  outline-offset: 3px;
+}
+
+.pw-btn-primary {
+  background: hsl(var(--neongreen));
+  color: #0b0f19;
+}
+
+.pw-btn-primary:hover {
+  background: #fff;
+  color: #0b0f19;
+}
+
+.pw-btn-outline {
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pw-btn-outline:hover {
+  background: hsl(var(--neongreen));
+  border-color: hsl(var(--neongreen));
+  color: #0b0f19;
+}

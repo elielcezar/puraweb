@@ -1,4 +1,5 @@
 'use client';
+import { WHATSAPP_URL } from "@/lib/contact";
 
 import { motion } from "framer-motion";
 import {
@@ -72,7 +73,7 @@ const FAQ = () => {
             {/* CTA WhatsApp */}
             <div className="mt-8">
               <a 
-                href="https://wa.me/554199631609" 
+                href={WHATSAPP_URL} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="btn-wpp inline-flex bg-neongreen border-neongreen portrait:w-full shadow-xl"

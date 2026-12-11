@@ -16,7 +16,7 @@ const Prevention = () => {
         <div className="relative">
           
           <div className="text-center mb-10">            
-            <h3 className="mx-auto leading-tight font-pacifico text-neongreen text-[2.5rem] mb-[-20px] portrait:text-[1.5rem] portrait:mb-[-10px]">
+            <h3 className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
               Escolha o que mais combina com
             </h3>
             <h2 className="mb-6 mx-auto font-oswald text-[96px] leading-tight portrait:text-[58px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>

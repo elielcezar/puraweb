@@ -10,7 +10,7 @@
   padding: clamp(72px, 8vw, 112px) 0;
 }
 
-/* Cabeçalho no padrão das outras seções: Pacifico em verde + Oswald grande */
+/* Cabeçalho no padrão das outras seções: Just Another Hand em verde + Oswald grande */
 .pf-head {
   text-align: center;
   padding: 0 16px;
@@ -18,10 +18,17 @@
 
 .pf-kicker {
   margin: 0 0 -12px;
-  font-family: 'Pacifico', cursive;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.6;
+  font-family: 'Just Another Hand', cursive;
+  /* Just Another Hand: 64px/64px (44px no celular) */
+  font-size: 64px;
+  line-height: 1;
   color: hsl(var(--neongreen));
+}
+
+@media (max-width: 767px) {
+  .pf-kicker {
+    font-size: 44px;
+  }
 }
 
 /* Sobrescreve o estilo global de h2 (globals.css) */

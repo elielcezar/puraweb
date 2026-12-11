@@ -79,7 +79,7 @@ export default function ModelosPage() {
           <div className="container mx-auto px-4">
 
           <div className="text-center mb-32">            
-            <h3 className="mx-auto leading-tight font-pacifico text-neongreen text-[2.5rem] mb-[-20px]">
+            <h3 className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px]">
               Páginas validadas para você
             </h3>
             <h2 className="mb-6 mx-auto font-oswald text-[96px] leading-tight text-white" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>

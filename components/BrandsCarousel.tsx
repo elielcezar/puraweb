@@ -33,7 +33,7 @@ const BrandsCarousel = () => {
   return (
     <section id="brands" className="py-20 bg-background">
       <div className="text-center mb-16">
-        <h3 className="mx-auto leading-tight font-pacifico text-neongreen text-[2.5rem] mb-[-20px] portrait:text-[1.75rem] portrait:mb-[-10px]">
+        <h3 className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
           Temos experiência com
         </h3>
         <h2 className="mb-4 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[48px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>

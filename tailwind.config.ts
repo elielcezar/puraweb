@@ -19,7 +19,7 @@ export default {
     extend: {
       fontFamily: {
         roboto: ['Roboto', 'sans-serif'],
-        pacifico: ['Pacifico', 'cursive'],
+        pacifico: ['"Just Another Hand"', 'cursive'], // teste: Just Another Hand no lugar da Pacifico
         bowlby: ['Bowlby One', 'sans-serif'],
         bowlbysc: ['Bowlby One SC', 'sans-serif'],
         google: ['Google Sans', 'sans-serif'],

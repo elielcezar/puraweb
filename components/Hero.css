@@ -1,7 +1,7 @@
 /*
  * Hero — mesma grade do hero do elielcezar.com, na identidade da Pura Web:
  * fundo escuro com brilho verde (o mesmo da imagem de compartilhamento),
- * Pacifico + Oswald nos títulos e verde neon como cor de destaque.
+ * Just Another Hand + Oswald nos títulos e verde neon como cor de destaque.
  */
 
 .pw-hero {
@@ -57,11 +57,18 @@
 }
 
 .pw-hero-title-script {
-  font-family: 'Pacifico', cursive;
+  font-family: 'Just Another Hand', cursive;
   font-weight: 400;
-  font-size: clamp(26px, 2.6vw, 40px);
-  line-height: 1.5;
+  /* Just Another Hand: 64px/64px (44px no celular) */
+  font-size: 64px;
+  line-height: 1;
   color: hsl(var(--neongreen));
+}
+
+@media (max-width: 767px) {
+  .pw-hero-title-script {
+    font-size: 44px;
+  }
 }
 
 .pw-hero-title-main {

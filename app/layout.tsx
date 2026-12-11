@@ -70,7 +70,7 @@ const jsonLd = {
   url: "https://puraweb.com.br",
   logo: "https://puraweb.com.br/logo-color.png",
   image: "https://puraweb.com.br/og-v2.jpg",
-  telephone: "+55-41-99963-1609",
+  telephone: "+55-41-99507-7950",
   email: "contato@puraweb.com.br",
   address: {
     "@type": "PostalAddress",

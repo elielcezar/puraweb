@@ -12,10 +12,12 @@ const WhyChooseUs = () => {
       className="why-choose-us-bg py-20 portrait:pb-10"
       style={{ ['--why-choose-us-bg' as string]: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/img_88.jpg)` }}
     >
-      <div className="container mx-auto px-4 flex portrait:flex-col gap-12">       
+      {/* Texto e foto da recepção em colunas iguais (50/50); a foto aparece inteira, na proporção
+          dela (horizontal) */}
+      <div className="container mx-auto px-4 flex items-center portrait:flex-col gap-12">
 
         <motion.div 
-          className="flex-1 max-w-4xl mx-auto text-left"
+          className="flex-1 min-w-0 text-left"
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -27,7 +29,7 @@ const WhyChooseUs = () => {
             </h2>            
             
             <p className="text-[1.15rem] text-deepgray font-normal mb-4 portrait:text-md">             
-              Somos especialistas em criar sites <strong>ultra rápidos</strong>, com <strong>design premium</strong> e que funcionam como verdadeiras <strong>máquinas de vendas</strong>.
+              Somos especialistas em criar sites que carregam <strong>muito rápido</strong>, com <strong>design premium</strong> e que funcionam como verdadeiras <strong>máquinas de vendas</strong>.
             </p>
 
             <p className="text-[1.15rem] text-deepgray font-normal mb-4 portrait:text-md">    
@@ -44,16 +46,20 @@ const WhyChooseUs = () => {
         </motion.div>
 
         <motion.div 
-          className="flex-1 max-w-lg flex items-center justify-center relative overflow-hidden shadow-xl portrait:hidden rounded-2xl"
+          className="flex-1 min-w-0 overflow-hidden shadow-xl portrait:hidden rounded-2xl"
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >        
           <img 
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/why/w05.jpg`}
-            alt="About" 
-            className="absolute inset-0 w-full object-cover rounded-2xl"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/recepcao.webp`}
+            alt="Recepção da Pura Web"
+            width={900}
+            height={596}
+            loading="lazy"
+            decoding="async"
+            className="block w-full h-auto"
           />
         </motion.div>
                 

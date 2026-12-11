@@ -48,8 +48,8 @@ export default function Portfolio() {
   return (
     <section id="portfolio" className="pf">
       <div className="pf-head">
-        <p className="pf-kicker">Projetos que já</p>
-        <h2 className="pf-title">saíram do papel</h2>
+        <p className="pf-kicker">Muito além de um site bonito:</p>
+        <h2 className="pf-title">uma estrutura pensada para você vender mais</h2>
         <div className="pf-bar" aria-hidden />
       </div>
 

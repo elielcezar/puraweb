@@ -33,14 +33,26 @@
 
 /* Sobrescreve o estilo global de h2 (globals.css) */
 .pf .pf-title {
-  margin: 0 0 24px;
+  max-width: 900px;
+  margin: auto;
+  padding-bottom: 40px;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
-  font-size: clamp(54px, 7vw, 96px);
+  font-size: 78px;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #fff;
+  /* Linhas de tamanho parecido, sem uma palavra sozinha na última */
+  text-wrap: balance;
+}
+
+/* No celular 78px não cabe ("ESTRUTURA" quase encosta nas bordas); volta ao
+   tamanho mínimo que o título já usava */
+@media (max-width: 767px) {
+  .pf .pf-title {
+    font-size: 54px;
+  }
 }
 
 .pf-bar {

@@ -13,7 +13,7 @@ const Credibility = () => (
       <h2
         id="credibility-title"
         className="mx-auto max-w-[1100px] font-oswald text-[64px] leading-[1.05] text-[#0b0f19] [text-wrap:balance] md:text-[96px] portrait:text-[58px]"
-        style={{ letterSpacing: "-3px" }}
+        style={{ letterSpacing: "-3px", textShadow: "5px 5px 5px rgba(0, 0, 0, 0.15)" }}
       >
         75% dos usuários julgam a credibilidade de uma empresa pelo design de seu site
       </h2>

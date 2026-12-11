@@ -9,8 +9,9 @@ import "./Hero.css";
  * em janela e números), na identidade da Pura Web: título, texto e números
  * na coluna da esquerda, prints na da direita.
  *
- * Sem animação de entrada: o título é o maior elemento da tela e precisa
- * aparecer sem esperar o JavaScript.
+ * Sem animação de entrada no título: ele é o maior elemento da tela e precisa
+ * aparecer sem esperar o JavaScript. Os prints entram em leque só com CSS
+ * (Hero.css).
  */
 export default function Hero() {
   return (

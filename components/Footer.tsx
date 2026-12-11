@@ -23,7 +23,7 @@ const Footer = () => {
                 <div className="flex justify-between portrait:flex-col portrait:items-center portrait:gap-4 text-center w-full text-xl">
                     <div className="landscape:w-1/2 flex justify-center items-center gap-4 landscape:border-r portrait:flex-col portrait:gap-2">
                         <Phone className="w-10 h-10 text-neongreen" />
-                        <p>(41) 99963.1609</p>
+                        <p>(41) 99507.7950</p>
                     </div>
                     <div className="landscape:w-1/2 flex justify-center items-center gap-4 landscape:border-l portrait:flex-col portrait:gap-2">
                         <Mail className="w-10 h-10 text-neongreen" />

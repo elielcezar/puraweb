@@ -161,6 +161,53 @@
   transform: rotate(3deg);
 }
 
+/* Entrada em leque (igual à do elielcezar.com): as duas janelas começam
+   pequenas e fechadas, giradas para a direita em torno do canto de baixo à
+   direita do bloco, e abrem girando para a esquerda. A da frente gira mais e
+   chega depois, abrindo o leque. Os transform-origin apontam os dois para o
+   mesmo pivô: a janela de trás está colada nesse canto (100% 100%); a da
+   frente termina 10% da largura do bloco antes (padding-right) e ~12% acima
+   (padding-bottom), daí 111% 118%. Só CSS, não espera o JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .pw-hero-window {
+    transform-origin: 111% 118%;
+    animation: pw-hero-fan-front 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+  }
+
+  .pw-hero-window-back {
+    transform-origin: 100% 100%;
+    animation: pw-hero-fan-back 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+  }
+}
+
+@keyframes pw-hero-fan-front {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(24deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pw-hero-fan-back {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(24deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(3deg);
+  }
+}
+
 .pw-hero-window-bar {
   display: flex;
   gap: 6px;

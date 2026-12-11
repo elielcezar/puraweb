@@ -31,25 +31,23 @@
   gap: 32px;
 }
 
-/* Desktop: o título ocupa as duas colunas; os prints ficam embaixo, à direita */
+/* Título, texto e números numa coluna; os prints ficam na coluna da direita,
+   centralizados na altura desse bloco */
+.pw-hero-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
 @media (min-width: 1024px) {
   .pw-hero-inner {
     padding-top: 160px;
     padding-bottom: 96px;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "title title"
-      "text visual"
-      "stats visual";
     column-gap: 64px;
-    row-gap: 32px;
     align-items: center;
   }
-
-  .pw-hero-title { grid-area: title; }
-  .pw-hero-text { grid-area: text; }
-  .pw-hero-visual { grid-area: visual; }
-  .pw-hero-stats { grid-area: stats; align-self: start; }
 }
 
 .pw-hero-title {
@@ -61,7 +59,7 @@
 .pw-hero-title-script {
   font-family: 'Pacifico', cursive;
   font-weight: 400;
-  font-size: clamp(26px, 3.4vw, 46px);
+  font-size: clamp(26px, 2.6vw, 40px);
   line-height: 1.5;
   color: hsl(var(--neongreen));
 }
@@ -70,7 +68,7 @@
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(46px, 7.2vw, 100px);
+  font-size: clamp(46px, 5.4vw, 84px);
   line-height: 1;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -116,9 +114,7 @@
   position: relative;
   isolation: isolate;
   min-width: 0;
-  /* O título aqui ocupa a largura toda numa linha só; sem a margem negativa
-     do site pessoal, o canto girado do print não encosta nele */
-  margin: 24px 0 0 0;
+  margin: 0;
   padding-right: 10%;
   padding-bottom: 12%;
   transform: rotate(7deg);

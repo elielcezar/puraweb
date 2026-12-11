@@ -1,0 +1,24 @@
+/**
+ * Faixa verde antes dos modelos com o dado da Stanford Web Credibility
+ * Research. O título segue os tamanhos dos títulos das outras seções
+ * (Oswald 96px no desktop, 58px em tela vertical), com entrelinha menor
+ * porque aqui ele ocupa várias linhas.
+ */
+const Credibility = () => (
+  <section className="bg-neongreen py-20 portrait:py-14" aria-labelledby="credibility-title">
+    <div className="container mx-auto text-center portrait:px-4">
+      <p className="mb-4 text-[19px] font-bold uppercase tracking-[0.08em] text-white portrait:text-[15px]">
+        Stanford Web Credibility Research:
+      </p>
+      <h2
+        id="credibility-title"
+        className="mx-auto max-w-[1100px] font-oswald text-[64px] leading-[1.05] text-[#0b0f19] [text-wrap:balance] md:text-[96px] portrait:text-[58px]"
+        style={{ letterSpacing: "-3px" }}
+      >
+        75% dos usuários julgam a credibilidade de uma empresa pelo design de seu site
+      </h2>
+    </div>
+  </section>
+);
+
+export default Credibility;

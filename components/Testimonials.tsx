@@ -96,34 +96,6 @@ const Testimonials = () => {
             content: "Nunca imaginei que uma oficina mecânica precisasse de site, mas depois que fiz, vi a diferença. Apareço no Google Maps e recebo clientes novos toda semana.",
             rating: 5,
             location: "Londrina, PR"
-        },
-        {
-            name: "Isabela Costa",
-            role: "Designer de Interiores",
-            content: "A Pura Web capturou perfeitamente a essência do meu trabalho. O site tem um visual sofisticado e moderno, exatamente como meus projetos. A galeria de fotos ficou espetacular e o carregamento é super rápido!",
-            rating: 5,
-            location: "São Paulo, SP"
-        },
-        {
-            name: "Ricardo Gomes",
-            role: "Personal Organizer",
-            content: "Site entregue antes do prazo e com qualidade impecável. O suporte pós-entrega também é excelente!",
-            rating: 5,
-            location: "Curitiba, PR"
-        },
-        {
-            name: "Amanda Ribeiro",
-            role: "Psicóloga",
-            content: "Precisava de um site acolhedor e profissional ao mesmo tempo, e foi exatamente o que recebi. Meus pacientes elogiam muito a facilidade de encontrar informações e agendar consultas. O investimento valeu cada centavo!",
-            rating: 5,
-            location: "Maringá, PR"
-        },
-        {
-            name: "Felipe Nascimento",
-            role: "Instrutor de Música",
-            content: "Agora meus alunos podem conhecer meu trabalho antes mesmo da primeira aula. O site mostra minha trajetória, os instrumentos que ensino e tem até vídeos de apresentações. Muito satisfeito!",
-            rating: 5,
-            location: "Curitiba, PR"
         }
     ];
 

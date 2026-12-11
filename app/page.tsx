@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import BrandsCarousel from "@/components/BrandsCarousel";
 import Testimonials from "@/components/Testimonials";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import Credibility from "@/components/Credibility";
 import Prevention from "@/components/Prevention";
 import Footer from "@/components/Footer";
 import Features from "@/components/Features";
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <WhyChooseUs />                 
         <Features />          
+        <Credibility />
         <Prevention />
         <Portfolio />
         <Numbers />                         

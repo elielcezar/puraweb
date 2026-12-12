@@ -2,68 +2,45 @@ import { WHATSAPP_URL } from "@/lib/contact";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Award, Users, Target, Shield, Heart, Zap, GlobeIcon } from "lucide-react";
-import Map from "@/components/Map";
 import { PointerIcon, BookImage, Globe } from "lucide-react";
 
+const TITLE = "Modelos de Site | Pura Web Agência Digital";
+const DESCRIPTION = "Escolha entre modelos de página validados para vender mais. A Pura Web adapta o modelo ao seu negócio e coloca o site no ar, configurado e otimizado.";
+
 export const metadata: Metadata = {
-  title: "Sobre Nós | Notebook Expert - 16 Anos de Experiência",
-  description: "Assistência técnica especializada em notebooks e MacBooks com mais de 16 anos de experiência em Curitiba. Qualidade, confiança e garantia no atendimento.",
-  keywords: "sobre notebook expert, assistência técnica Curitiba, experiência notebooks, empresa especializada notebooks",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "Sobre Nós | Notebook Expert - 16 Anos de Experiência",
-    description: "Assistência técnica especializada em notebooks e MacBooks com mais de 16 anos de experiência em Curitiba.",
-    url: "https://eliel.dev/clients/notebookexpert/sobre",
     type: "website",
+    locale: "pt_BR",
+    url: "https://puraweb.com.br/modelos",
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "Pura Web",
     images: [
       {
-        url: "/about3.jpg",
+        url: "/og-v2.jpg",
         width: 1200,
         height: 630,
-        alt: "Sobre Notebook Expert",
+        alt: "Pura Web - Modelos de site",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-v2.jpg"],
+  },
 };
 
-
 const models = [
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo01.webp",
-  },
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo02.webp",
-  },
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo03.webp",
-  },
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo04.webp",
-  },
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo05.webp",
-  },
-  {
-    id: 1,
-    name: "Modelo 1",
-    description: "Descrição do modelo 1",
-    image: "/modelos/modelo01.webp",
-  },
+  { id: 1, name: "Modelo de site 1", image: "/modelos/modelo01.webp" },
+  { id: 2, name: "Modelo de site 2", image: "/modelos/modelo02.webp" },
+  { id: 3, name: "Modelo de site 3", image: "/modelos/modelo03.webp" },
+  { id: 4, name: "Modelo de site 4", image: "/modelos/modelo04.webp" },
+  { id: 5, name: "Modelo de site 5", image: "/modelos/modelo05.webp" },
+  { id: 6, name: "Modelo de site 6", image: "/modelos/modelo01.webp" },
 ];
 
 export default function ModelosPage() {  

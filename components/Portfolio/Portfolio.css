@@ -192,6 +192,17 @@
   }
 }
 
+/*
+ * Notebook (até 1849px): slides 50% maiores (20% → 30%), então o item central
+ * também fica 50% maior; o espaço vertical para ele crescer acompanha.
+ */
+@media (min-width: 1024px) and (max-width: 1849px) {
+  .pf-carousel {
+    --slide: 30%;
+    padding: calc(4.8vw + 18px + var(--shadow-room)) 0;
+  }
+}
+
 .pf-window-bar {
   height: 32px;
   flex-shrink: 0;

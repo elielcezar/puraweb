@@ -16,15 +16,15 @@ const Prevention = () => {
         <div className="relative">
           
           <div className="text-center mb-10">            
-            <h3 className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
+            <p className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
               Escolha o que mais combina com
-            </h3>
+            </p>
             <h2 className="mb-6 mx-auto font-oswald text-[96px] leading-tight portrait:text-[58px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
               a sua empresa
             </h2>
             <div className="h-1 w-24 bg-neongreen mx-auto mb-6 rounded" />
             <p className="text-2xl text-deepgray max-w-3xl mx-auto portrait:text-xl portrait:px-4">
-                Temos modelos para todos os tipos de negócio, mas se você preferir, também <strong className="font-oswald uppercase">criamos seu site do zero</strong>.
+                Temos modelos prontos para todos os tipos de negócio, mas se você preferir, também <strong className="font-oswald uppercase">criamos seu site do zero</strong>.
               </p>
           </div>    
 
@@ -51,7 +51,7 @@ const Prevention = () => {
               >            
                 <img 
                   src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/portfolios-mob.webp`}
-                  alt="Business"  
+                  alt="Exemplos de sites criados pela Pura Web"  
                 />
               </motion.div>
 
@@ -64,12 +64,12 @@ const Prevention = () => {
               >            
                 <img 
                   src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/portfolios.webp`}
-                  alt="Business"  
+                  alt="Exemplos de sites criados pela Pura Web"  
                 />
               </motion.div>
             </div>
 
-            <img src="/splash.png" alt="Features" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
+            <img src="/splash.png" alt="" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
         </div>
       </div>
     </section>

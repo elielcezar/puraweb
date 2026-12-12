@@ -71,7 +71,7 @@ export default function Hero() {
             </div>
             <Image
               src={asset("/portfolio/assai-thumb.webp")}
-              alt=""
+              alt="Site do Assaí Atacadista"
               width={900}
               height={639}
               priority
@@ -84,7 +84,7 @@ export default function Hero() {
             </div>
             <Image
               src={asset("/portfolio/fort-thumb.webp")}
-              alt=""
+              alt="Site do Fort Atacadista"
               width={900}
               height={639}
               sizes="(max-width: 1023px) 58vw, 26vw"

@@ -70,6 +70,7 @@ export default function Portfolio() {
                       ? setCurrent(item)
                       : emblaApi?.scrollTo(i)
                   }
+                  aria-label={`Ver detalhes de ${item.title}`}
                 >
                   {/* Moldura de janela de navegador em volta do print */}
                   <div className="pf-window">
@@ -79,7 +80,7 @@ export default function Portfolio() {
                     <div className="pf-item-image">
                       <Image
                         src={item.thumb}
-                        alt=""
+                        alt={`Tela do projeto ${item.title}`}
                         width={item.thumbWidth}
                         height={item.thumbHeight}
                         sizes="(max-width: 720px) 100vw, (max-width: 1023px) 50vw, 30vw"

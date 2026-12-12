@@ -1,0 +1,18 @@
+# Vai para o servidor junto com o build (public/ -> out/ -> FTP) e substitui o
+# .htaccess que estiver lá.
+
+# Um endereço só: https e sem www. Antes http://, www. e https:// abriam o
+# mesmo site, e o Google via quatro cópias.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://puraweb.com.br%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://puraweb.com.br%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Endereço inexistente mostra a página 404 do site, não a da hospedagem
+ErrorDocument 404 /404.html

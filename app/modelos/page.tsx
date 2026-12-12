@@ -10,6 +10,10 @@ const DESCRIPTION = "Escolha entre modelos de página validados para vender mais
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  // Página fora de uso por enquanto: fica fora do Google e do sitemap, e não
+  // herda o canonical da home
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
   openGraph: {
     type: "website",
     locale: "pt_BR",

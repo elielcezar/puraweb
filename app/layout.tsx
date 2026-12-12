@@ -7,45 +7,57 @@ import WhatsappTracking from "@/components/WhatsappTracking";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const SITE_URL = "https://puraweb.com.br";
+const TITLE = "Sites Profissionais e Landing Pages | Pura Web Agência Digital";
+const DESCRIPTION = "Sites profissionais a partir de R$ 490, em até 12x sem juros. Landing pages, sites institucionais e lojas virtuais rápidos e feitos para vender.";
+
+/** Imagem de compartilhamento (1200x630). Ao trocar a arte, troque também o
+ *  nome do arquivo: WhatsApp e Facebook guardam a imagem pelo endereço. */
+const OG_IMAGE = {
+  url: "/og-v2.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Pura Web: sites profissionais e landing pages",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://puraweb.com.br'),
-  title: "Sites Profissionais e Landing Pages | Pura Web Agência Digital",
-  description: "Tenha um site ultra rápido para sua empresa por apenas R$ 490. Landing pages e sites institucionais otimizados para vendas. Pagamento facilitado em 12x!",
-  keywords: "criação de sites, curitiba, landing page para empresas, agência web curitiba, desenvolvimento web profissional",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   authors: [{ name: "Pura Web" }],
   creator: "Pura Web",
   publisher: "Pura Web",
+
+  // O site responde em http/https e com/sem www: o canonical diz ao Google
+  // qual é o endereço oficial (o .htaccess também redireciona)
+  alternates: {
+    canonical: "/",
+  },
 
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon.png',
     apple: '/favicon.png',
   },
-  
+
   // Open Graph
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://puraweb.com.br/",
-    title: "Sites Profissionais e Landing Pages | Pura Web Agência Digital",
-    description: "Tenha um site ultra rápido para sua empresa por apenas R$ 490. Landing pages e sites institucionais otimizados para vendas. Pagamento facilitado em 12x!",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
     siteName: "Pura Web",
-    images: [
-      {
-        url: "/og-v2.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Pura Web - Sites Profissionais e Landing Pages",
-      },
-    ],
+    images: [OG_IMAGE],
   },
 
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "Sites Profissionais e Landing Pages | Pura Web Agência Digital",
-    description: "Tenha um site ultra rápido para sua empresa por apenas R$ 490. Landing pages e sites institucionais otimizados para vendas. Pagamento facilitado em 12x!",
-    images: ["/og-v2.jpg"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   // Robots
@@ -62,23 +74,42 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Dados estruturados: o site (nome que o Google mostra no resultado) e o
+ * serviço. Sem nota/avaliações: o Google não aceita avaliações publicadas pela
+ * própria empresa sobre ela mesma.
+ */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Pura Web",
-  description: "Agência de Curitiba especializada em sites profissionais, landing pages e lojas virtuais para pequenas empresas.",
-  url: "https://puraweb.com.br",
-  logo: "https://puraweb.com.br/logo-color.png",
-  image: "https://puraweb.com.br/og-v2.jpg",
-  telephone: "+55-41-99507-7950",
-  email: "contato@puraweb.com.br",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Curitiba",
-    addressRegion: "PR",
-    addressCountry: "BR",
-  },
-  areaServed: "BR",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Pura Web",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE_URL}/#empresa` },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#empresa`,
+      name: "Pura Web",
+      description: "Agência de Curitiba especializada em sites profissionais, landing pages e lojas virtuais para pequenas empresas.",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo-color.png`,
+      image: `${SITE_URL}${OG_IMAGE.url}`,
+      telephone: "+55-41-99507-7950",
+      email: "contato@puraweb.com.br",
+      priceRange: "A partir de R$ 490",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Curitiba",
+        addressRegion: "PR",
+        addressCountry: "BR",
+      },
+      areaServed: { "@type": "Country", name: "Brasil" },
+    },
+  ],
 };
 
 export default function RootLayout({

@@ -50,6 +50,16 @@ export const portfolioItems: PortfolioItem[] = [
     link: 'https://www.assai.com.br/',
   },
   {
+    id: 'contravencao',
+    title: 'Contravenção',
+    category: 'E-commerce',
+    ...img('contravencao', 1),
+    thumbWidth: 900,
+    thumbHeight: 639,
+    description: '<p>O Contravenção é uma loja online de bonés e acessórios de streetwear. Possui integração com diversos meios de pagamento e Facebook Business para venda de produtos. Neste projeto, desenvolvemos o conceito da marca e programamos a loja.</p>',
+    link: 'https://contravencao.com/',
+  },
+  {
     id: 'retail',
     title: 'Retail Media Assaí',
     category: 'Portal',
@@ -78,6 +88,16 @@ export const portfolioItems: PortfolioItem[] = [
     thumbHeight: 639,
     description: '<p>Site de notícias sobre música eletrônica com loja de camisetas, canecas e acessórios. Criamos a <b>identidade visual</b> e o <b>layout</b>, e desenvolvemos o site em <b>WordPress</b> com <b>WooCommerce</b>.</p>',
     link: 'https://psicodelia.org/',
+  },
+  {
+    id: 'oceanico',
+    title: 'Conteúdo Oceânico',
+    category: 'Site institucional',
+    ...img('oceanico', 1),
+    thumbWidth: 900,
+    thumbHeight: 639,
+    description: '<p>Site para promoção de curso sobre produção de conteúdos longos usando IA. Um método editorial para especialistas, profissionais liberais e comunicadores de marca transformarem conhecimento em conteúdo longo.</p>',
+    link: 'https://www.conteudooceanico.com.br/',
   },
   {
     id: 'dhlaw',

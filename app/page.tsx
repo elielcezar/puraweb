@@ -10,6 +10,7 @@ import Features from "@/components/Features";
 import Portfolio from "@/components/Portfolio/Portfolio";
 import Numbers from "@/components/Numbers";
 import FAQ from "@/components/FAQ";
+import DiagnosticoChamada from "@/components/DiagnosticoChamada";
 
 export default function Home() {
   return (
@@ -24,7 +25,8 @@ export default function Home() {
         <Portfolio />
         <Numbers />                         
         <Testimonials />
-        <FAQ />             
+        <DiagnosticoChamada />
+        <FAQ />
         <BrandsCarousel /> 
       </main>      
       <Footer />

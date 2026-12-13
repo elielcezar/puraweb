@@ -2,6 +2,10 @@
 
 # dependencies
 /node_modules
+/diagnostico-api/node_modules
+
+# dados do serviço do diagnóstico quando roda localmente (relatórios e contatos)
+/diagnostico-api/dados
 /.pnp
 .pnp.js
 .yarn/install-state.gz

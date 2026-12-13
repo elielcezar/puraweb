@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { ChevronLeft, ChevronRight, Gauge } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import PortfolioModal from "./PortfolioModal";
 import { portfolioItems, type PortfolioItem } from "@/lib/portfolio";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { asset } from "@/lib/contact";
 
 import "./Portfolio.css";
 
@@ -112,9 +111,9 @@ export default function Portfolio() {
       </div>
 
       <div className="pf-cta">
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pw-btn pw-btn-primary">
-          <FaWhatsapp size={22} aria-hidden />
-          Solicite uma simulação GRÁTIS!
+        <a href={asset("/diagnostico")} className="pw-btn pw-btn-primary">
+          <Gauge size={22} aria-hidden />
+          Faça um diagnóstico do seu site GRÁTIS
         </a>
       </div>
 

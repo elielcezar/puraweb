@@ -313,6 +313,13 @@
   padding: 0 16px;
 }
 
+/* No celular o texto do botão quebra em duas linhas: fica centralizado */
+.pf-cta .pw-btn {
+  padding-block: 10px;
+  line-height: 1.3;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-item,
   .pf-window,

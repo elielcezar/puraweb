@@ -12,6 +12,11 @@
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://puraweb.com.br%{REQUEST_URI} [L,R=301]
+
+  # O build gera diagnostico.html e também uma pasta diagnostico/ (arquivos
+  # internos do Next). Sem esta regra, o Apache trata o endereço como pasta:
+  # acrescenta a barra e responde 403.
+  RewriteRule ^diagnostico/?$ diagnostico.html [L]
 </IfModule>
 
 # Endereço inexistente mostra a página 404 do site, não a da hospedagem

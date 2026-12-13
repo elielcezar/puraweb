@@ -1,0 +1,17 @@
+{
+  "name": "puraweb-diagnostico-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Serviço do diagnóstico grátis de sites da Pura Web (api.puraweb.com.br)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.6"
+  }
+}

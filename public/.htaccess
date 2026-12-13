@@ -14,8 +14,9 @@
   RewriteRule ^ https://puraweb.com.br%{REQUEST_URI} [L,R=301]
 
   # O build gera diagnostico.html e também uma pasta diagnostico/ (arquivos
-  # internos do Next). Sem esta regra, o Apache trata o endereço como pasta:
-  # acrescenta a barra e responde 403.
+  # internos do Next). O servidor manda /diagnostico para /diagnostico/ (é
+  # pasta) antes de ler estas regras; esta regra faz /diagnostico/ abrir a
+  # página em vez de responder 403. O endereço oficial é /diagnostico/.
   RewriteRule ^diagnostico/?$ diagnostico.html [L]
 </IfModule>
 

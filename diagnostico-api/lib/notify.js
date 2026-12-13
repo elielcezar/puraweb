@@ -145,7 +145,7 @@ export function createNotifier({ host, port, user, pass, to, signature, siteUrl 
   return {
     verify: () => transporter.verify(),
     async sendLead(lead, report) {
-      const reportUrl = `${siteUrl}/diagnostico?id=${encodeURIComponent(report.id)}`;
+      const reportUrl = `${siteUrl}/diagnostico/?id=${encodeURIComponent(report.id)}`;
       const message = whatsappMessage(lead, report, { signature, reportUrl });
       const waLink = `https://wa.me/${lead.whatsapp}?text=${encodeURIComponent(message)}`;
       const { subject, text, html } = composeEmail({ lead, report, reportUrl, message, waLink });

@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   // Os relatórios (?id=...) são a mesma página: o Google fica só com esta
-  alternates: { canonical: "/diagnostico" },
+  alternates: { canonical: "/diagnostico/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/diagnostico",
+    url: "/diagnostico/",
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Pura Web",

@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: "https://puraweb.com.br/diagnostico",
+      url: "https://puraweb.com.br/diagnostico/",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

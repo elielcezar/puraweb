@@ -38,7 +38,7 @@ export default function DiagnosticoChamada() {
               </li>
             ))}
           </ul>
-          <a href={asset("/diagnostico")} className="pw-btn pw-btn-primary pw-dc-botao">
+          <a href={asset("/diagnostico/")} className="pw-btn pw-btn-primary pw-dc-botao">
             Fazer o diagnóstico grátis <ArrowRight size={20} aria-hidden />
           </a>
         </div>

@@ -111,7 +111,7 @@ export default function Portfolio() {
       </div>
 
       <div className="pf-cta">
-        <a href={asset("/diagnostico")} className="pw-btn pw-btn-primary">
+        <a href={asset("/diagnostico/")} className="pw-btn pw-btn-primary">
           <Gauge size={22} aria-hidden />
           Faça um diagnóstico do seu site GRÁTIS
         </a>

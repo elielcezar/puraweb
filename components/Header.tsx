@@ -1,5 +1,5 @@
 'use client';
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP_URL, asset } from "@/lib/contact";
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, SquareUserRound, X, SquarePen, Send, BriefcaseBusiness } from "lucide-react";
@@ -85,9 +85,9 @@ const Header = () => {
               </Link>                                      
             </nav>          
             <div className="landscape:w-[20%] flex justify-end">
-              <Link href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="landscape:w-[210px] flex items-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
-                Orçamento Rápido <Send className="w-5 h-5 portrait:hidden" />
-              </Link>
+              <a href={asset("/diagnostico/")} className="landscape:w-[210px] flex items-center justify-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
+                Teste seu site <Send className="w-5 h-5 portrait:hidden" />
+              </a>
             </div>
           </div>
 

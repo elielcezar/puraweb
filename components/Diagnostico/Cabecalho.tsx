@@ -22,7 +22,7 @@ export default function Cabecalho() {
         target="_blank"
         rel="noopener noreferrer"
         data-wa-local="diagnostico-cabecalho"
-        className="flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-[#0b0f19] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
+        className="flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-deepgray focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
       >
         Orçamento Rápido <Send className="h-5 w-5 portrait:hidden" aria-hidden />
       </a>

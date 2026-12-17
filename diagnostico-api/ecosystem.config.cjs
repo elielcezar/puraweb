@@ -16,9 +16,8 @@ module.exports = {
         ORIGENS: "https://puraweb.com.br,http://localhost:3013",
         SITE_URL: "https://puraweb.com.br",
         DATA_DIR: "/home/puraweb-api/dados",
-        SMTP_HOST: "mail.puraweb.com.br",
-        SMTP_PORT: "465",
-        // Para onde vão os avisos (AVISO_PARA) fica no .env, junto com as senhas
+        // O e-mail (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS e AVISO_PARA) fica
+        // no .env; sem SMTP_HOST/SMTP_PORT vale mail.puraweb.com.br:465
       },
       max_memory_restart: "300M",
       // Dá tempo de terminar as análises em andamento num restart

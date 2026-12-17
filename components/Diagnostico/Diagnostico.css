@@ -82,12 +82,7 @@
     grid-area: lista;
   }
 
-  /* Mesma largura do conteúdo das seções do relatório (1100px) */
-  .dg-topo-relatorio {
-    max-width: calc(1100px + 2 * 48px);
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
+
 }
 
 .dg-copy {
@@ -556,44 +551,19 @@
   gap: 12px;
 }
 
-/* Print do celular, numa moldura de aparelho */
-.dg-celular {
-  margin: 0 auto;
-  width: min(250px, 70vw);
-}
-
-.dg-celular-tela {
-  padding: 10px;
-  border-radius: 34px;
-  background: #1a2130;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
-}
-
-.dg-celular-tela img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 470px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 24px;
-  background: #fff;
-}
-
-.dg-celular figcaption {
-  margin-top: 14px;
-  font-size: 14px;
+/* Topo do relatório: tudo centralizado */
+.dg-topo-relatorio {
+  max-width: 900px;
   text-align: center;
-  color: #9aa3b2;
 }
 
-@media (min-width: 1024px) {
-  .dg-celular {
-    width: 260px;
-    margin-right: 6%;
-    transform: rotate(4deg);
-  }
+.dg-topo-relatorio .dg-copy {
+  align-items: center;
+}
+
+.dg-topo-relatorio .dg-contagem,
+.dg-topo-relatorio .dg-acoes {
+  justify-content: center;
 }
 
 /* ------------------------------------------------- seções do relatório -- */

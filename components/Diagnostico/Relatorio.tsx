@@ -93,14 +93,6 @@ export default function Relatorio({ relatorio, onNovo }: { relatorio: RelatorioD
             </div>
           </div>
 
-          {images?.screenshot && (
-            <figure className="dg-celular">
-              <div className="dg-celular-tela">
-                <img src={images.screenshot} alt={`Página inicial de ${host} vista no celular`} />
-              </div>
-              <figcaption>Assim o Google vê o seu site no celular</figcaption>
-            </figure>
-          )}
         </div>
       </section>
 

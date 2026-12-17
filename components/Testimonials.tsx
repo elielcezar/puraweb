@@ -139,7 +139,7 @@ const TestimonialCard = ({ testimonial, className }: { testimonial: Testimonial;
                     <p className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
                         Centenas de clientes
                     </p>
-                    <h2 className="mb-6 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[58px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
+                    <h2 className="mb-6 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[64px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
                         satisfeitos
                     </h2>
                     <div className="h-1 w-24 bg-neongreen mx-auto mb-6 rounded" />

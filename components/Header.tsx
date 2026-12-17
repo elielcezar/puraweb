@@ -1,5 +1,5 @@
 'use client';
-import { WHATSAPP_URL, asset } from "@/lib/contact";
+import { asset } from "@/lib/contact";
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, SquareUserRound, X, SquarePen, Send, BriefcaseBusiness } from "lucide-react";
@@ -164,16 +164,14 @@ const Header = () => {
                     Contato
                   </Link>
 
-                  <Link 
-                    href={WHATSAPP_URL} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
+                  <a
+                    href={asset("/diagnostico/")}
                     className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
                     onClick={handleCloseDrawer}
                   >
-                    <i className="fab fa-whatsapp text-2xl"></i>
-                    <span>Solicite um teste, é grátis!</span>
-                  </Link>
+                    <Send className="w-5 h-5" />
+                    <span>Teste seu site</span>
+                  </a>
                 </nav>               
               </aside>
             </div>,

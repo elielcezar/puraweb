@@ -33,7 +33,7 @@ export default function Hero() {
             <div className="pw-hero-actions">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pw-btn pw-btn-primary">
                 <FaWhatsapp size={22} aria-hidden />
-                Pedir orçamento pelo WhatsApp
+                Orçamento pelo WhatsApp
               </a>
               <a href="#portfolio" className="pw-btn pw-btn-outline">
                 Ver projetos

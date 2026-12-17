@@ -47,11 +47,14 @@
   text-wrap: balance;
 }
 
-/* No celular 78px não cabe ("ESTRUTURA" quase encosta nas bordas); volta ao
-   tamanho mínimo que o título já usava */
+/* No celular: título menor e mais espaço no topo */
 @media (max-width: 767px) {
+  .pf {
+    padding: clamp(110px, 8vw, 112px) 0;
+  }
+
   .pf .pf-title {
-    font-size: 54px;
+    font-size: 44px;
   }
 }
 

@@ -70,6 +70,12 @@
 }
 
 @media (max-width: 767px) {
+  .pw-dc-titulo {
+    font-size: clamp(64px, 5vw, 76px);
+    /* Com entrelinha 1, o acento de "ESTÁ" encosta na linha de cima */
+    line-height: 1.12;
+  }
+
   .pw-dc-texto {
     font-size: 18px;
   }

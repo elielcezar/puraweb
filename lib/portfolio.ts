@@ -92,7 +92,7 @@ export const portfolioItems: PortfolioItem[] = [
   {
     id: 'psicodelia',
     title: 'Psicodelia',
-    category: 'Loja virtual',
+    category: 'Loja online',
     ...img('psicodelia', 2),
     thumbWidth: 900,
     thumbHeight: 639,

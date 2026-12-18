@@ -2,14 +2,33 @@
 import { asset } from "@/lib/contact";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Menu, SquareUserRound, X, SquarePen, Send, BriefcaseBusiness } from "lucide-react";
+import { Menu, SquareUserRound, X, SquarePen, Send, BriefcaseBusiness, Store } from "lucide-react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { scrollToSection} from "@/utils/helpers";
 
 const DRAWER_ANIMATION_MS = 250;
 
+/** Endereço da página de loja online (o caminho continua /loja-virtual/) */
+const LOJA_URL = "/loja-virtual/";
+
+/** Itens que rolam até uma seção da home */
+const SECOES = [
+  { id: "sobre", label: "Quem Somos", icon: SquareUserRound },
+  { id: "portfolio", label: "Portfólio", icon: BriefcaseBusiness },
+  { id: "faq", label: "Como Funciona?", icon: SquarePen },
+  { id: "contato", label: "Contato", icon: Send },
+];
+
+const LINK_DESKTOP = "text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer";
+const LINK_MOBILE =
+  "text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2";
+
 const Header = () => {
+  // Na home, os itens rolam até a seção; nas outras páginas, levam para a seção da home
+  const pathname = usePathname();
+  const naHome = pathname === "/" || pathname === "";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -70,19 +89,21 @@ const Header = () => {
               />
             </div>
            
-            <nav className="flex items-center justify-center gap-12 portrait:hidden landscape:w-[60%]">
-              <Link href="#" onClick={() => scrollToSection('#sobre', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">      
-                Quem Somos
-              </Link>
-              <Link href="#" onClick={() => scrollToSection('#portfolio', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">
-                Portfólio
-              </Link>
-              <Link href="#" onClick={() => scrollToSection('#faq', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">      
-                Como Funciona?
-              </Link>                                      
-              <Link href="#" onClick={() => scrollToSection('#contato', 50)} className="text-white text-sm font-semibold hover:text-neongreen transition-colors uppercase cursor-pointer">      
-                Contato
-              </Link>                                      
+            <nav className="flex items-center justify-center gap-8 xl:gap-12 portrait:hidden landscape:w-[60%]">
+              {SECOES.map(({ id, label }) =>
+                naHome ? (
+                  <Link key={id} href="#" onClick={() => scrollToSection(`#${id}`, 50)} className={LINK_DESKTOP}>
+                    {label}
+                  </Link>
+                ) : (
+                  <a key={id} href={asset(`/#${id}`)} className={LINK_DESKTOP}>
+                    {label}
+                  </a>
+                )
+              )}
+              <a href={asset(LOJA_URL)} className={LINK_DESKTOP} aria-current={pathname?.startsWith("/loja-virtual") ? "page" : undefined}>
+                Loja Pronta
+              </a>
             </nav>          
             <div className="landscape:w-[20%] flex justify-end">
               <a href={asset("/diagnostico/")} className="landscape:w-[210px] flex items-center justify-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
@@ -135,34 +156,31 @@ const Header = () => {
                   <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`} alt="Pura Web" width="121" height="57" className="w-[121px] h-[57px] mt-[-10px]" />
                 </div>
                 <nav className="flex flex-col gap-1">
-                  <Link
-                    href="#" onClick={() => {scrollToSection('#sobre', 50); handleCloseDrawer()}} 
-                    className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
-                  >
-                    <SquareUserRound className="w-5 h-5" />
-                    Quem Somos
-                  </Link>
-                  <Link
-                    href="#" onClick={() => {scrollToSection('#portfolio', 50); handleCloseDrawer()}}
-                    className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
-                  >
-                    <BriefcaseBusiness className="w-5 h-5" />
-                    Portfólio
-                  </Link>
-                  <Link
-                    href="#" onClick={() => {scrollToSection('#faq', 50); handleCloseDrawer()}} 
-                    className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
-                  >
-                    <SquarePen className="w-5 h-5" />
-                    Como Funciona?
-                  </Link>
-                  <Link
-                    href="#" onClick={() => {scrollToSection('#contato', 5); handleCloseDrawer()}} 
-                    className="text-foreground font-semibold py-6 px-6 hover:bg-muted transition-colors uppercase text-sm border-b border-deepgray/20 flex items-center gap-2"
-                  >
-                    <Send className="w-5 h-5" />
-                    Contato
-                  </Link>
+                  {SECOES.map(({ id, label, icon: Icone }) =>
+                    naHome ? (
+                      <Link
+                        key={id}
+                        href="#"
+                        onClick={() => {
+                          scrollToSection(`#${id}`, id === "contato" ? 5 : 50);
+                          handleCloseDrawer();
+                        }}
+                        className={LINK_MOBILE}
+                      >
+                        <Icone className="w-5 h-5" />
+                        {label}
+                      </Link>
+                    ) : (
+                      <a key={id} href={asset(`/#${id}`)} onClick={handleCloseDrawer} className={LINK_MOBILE}>
+                        <Icone className="w-5 h-5" />
+                        {label}
+                      </a>
+                    )
+                  )}
+                  <a href={asset(LOJA_URL)} onClick={handleCloseDrawer} className={LINK_MOBILE}>
+                    <Store className="w-5 h-5" />
+                    Loja Pronta
+                  </a>
 
                   <a
                     href={asset("/diagnostico/")}

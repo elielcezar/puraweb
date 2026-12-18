@@ -1,0 +1,983 @@
+/*
+ * Página de loja virtual, no manual da marca v1.0:
+ * Noite de fundo, Verde Pura nos destaques e botões (texto Noite), Oswald 700
+ * em caixa alta nos títulos, Just Another Hand no subtítulo encostado no
+ * título (verde no escuro, Azul-aço no claro: verde sobre branco não passa no
+ * contraste), Inter nos textos, botões em pílula e cantos de 12 px.
+ */
+
+.lv {
+  --lv-verde: #00d0ab;
+  --lv-menta: #66dfc7;
+  --lv-noite: #0d131f;
+  --lv-petroleo: #162436;
+  --lv-aco: #4c6e82;
+  --lv-nevoa: #f2f5f7;
+  --lv-texto-escuro: #c3cad6;
+  --lv-raio: 12px;
+
+  color: var(--lv-noite);
+  background: var(--lv-noite);
+}
+
+.lv-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.lv-secao {
+  padding: 112px 0;
+}
+
+@media (max-width: 767px) {
+  .lv-secao {
+    padding: 72px 0;
+  }
+}
+
+.lv-escuro {
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+.lv-petroleo {
+  background: var(--lv-petroleo);
+  color: #fff;
+}
+
+.lv-claro {
+  background: var(--lv-nevoa);
+}
+
+.lv-branco {
+  background: #fff;
+}
+
+.lv-centro {
+  text-align: center;
+}
+
+/* ---------- Títulos ---------- */
+
+/* o h2 global do site (globals.css) força cor deepgray, tamanho e margem:
+   aqui o título herda a cor da seção (Noite no claro, branco no escuro) */
+.lv .lv-titulo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lv-subtitulo {
+  font-family: 'Just Another Hand', cursive;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  /* encostado no título */
+  margin-bottom: -6px;
+  color: var(--lv-aco);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lv-escuro .lv-subtitulo,
+.lv-petroleo .lv-subtitulo,
+.lv-topo .lv-subtitulo {
+  color: var(--lv-verde);
+}
+
+.lv-titulo-main {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(54px, 7vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  text-shadow: 5px 5px 5px rgb(0 0 0 / 0.15);
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .lv-subtitulo {
+    font-size: 44px;
+    margin-bottom: -2px;
+  }
+
+  .lv-titulo-main {
+    font-size: 52px;
+    letter-spacing: -2px;
+  }
+}
+
+.lv-cabeca {
+  margin-bottom: 56px;
+}
+
+.lv-centro .lv-titulo,
+.lv-cabeca .lv-titulo {
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- Botões ---------- */
+
+.lv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* no celular o CTA cabe numa linha só */
+@media (max-width: 420px) {
+  .lv-btn {
+    padding: 0 18px;
+    gap: 8px;
+    font-size: 16px;
+  }
+}
+
+.lv-btn:focus-visible {
+  outline: 2px solid var(--lv-verde);
+  outline-offset: 3px;
+}
+
+.lv-btn-primary {
+  background: var(--lv-verde);
+  color: var(--lv-noite);
+}
+
+.lv-btn-primary:hover {
+  background: #fff;
+}
+
+.lv-btn-outline {
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  color: #fff;
+  font-weight: 600;
+}
+
+.lv-btn-outline:hover {
+  background: var(--lv-verde);
+  border-color: var(--lv-verde);
+  color: var(--lv-noite);
+}
+
+/* Sobre o verde: botão Noite com texto branco */
+.lv-btn-escuro {
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+.lv-btn-escuro:hover {
+  background: #fff;
+  color: var(--lv-noite);
+}
+
+.lv-btn-escuro:focus-visible {
+  outline-color: var(--lv-noite);
+}
+
+/* ---------- 1. Topo ---------- */
+
+.lv-topo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+.lv-topo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 60% at 90% 0%, rgb(0 208 171 / 0.2), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(76 110 130 / 0.25), transparent 70%);
+}
+
+.lv-topo-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 128px 24px 64px;
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .lv-topo-inner {
+    padding-top: 168px;
+    padding-bottom: 104px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: center;
+  }
+}
+
+.lv-topo-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lv-topo .lv-titulo-main {
+  font-size: clamp(46px, 5.6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+.lv-destaque {
+  color: var(--lv-verde);
+}
+
+.lv-abertura {
+  margin: 0;
+  max-width: 560px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--lv-texto-escuro);
+}
+
+.lv-preco-topo {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.lv-preco-topo strong {
+  margin-left: 4px;
+  white-space: nowrap;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--lv-verde);
+}
+
+/* Condições da oferta, logo abaixo do preço */
+.lv-selos {
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lv-selos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgb(102 223 199 / 0.35);
+  background: rgb(0 208 171 / 0.08);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.lv-selos svg {
+  color: var(--lv-verde);
+  flex-shrink: 0;
+}
+
+.lv-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .lv-abertura {
+    font-size: 18px;
+  }
+
+  .lv-preco-topo strong {
+    font-size: 34px;
+  }
+
+  .lv-acoes .lv-btn {
+    width: 100%;
+  }
+}
+
+/* Duas lojas do portfólio, sobrepostas. Só na tela larga: no celular a
+   primeira tela fica para a promessa, o preço e o botão. */
+.lv-topo-visual {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  padding: 0 0 18% 14%;
+}
+
+.lv-topo-img {
+  display: block;
+  height: auto;
+  border-radius: var(--lv-raio);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+.lv-topo-img-frente {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.lv-topo-img-tras {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
+  box-shadow: 0px 14px 20px #00000080;
+}
+
+@media (max-width: 1023px) {
+  .lv-topo-visual {
+    display: none;
+  }
+}
+
+/* ---------- 2. Para quem é ---------- */
+
+.lv-para-quem {
+  display: grid;
+  gap: 32px 64px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .lv-para-quem {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.lv-para-quem-texto p {
+  margin: 0 0 20px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.lv-para-quem-texto .lv-nota {
+  margin: 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--lv-verde);
+  border-radius: 0 var(--lv-raio) var(--lv-raio) 0;
+  background: #fff;
+  font-size: 17px;
+  color: #3a4656;
+}
+
+/* ---------- 3. O que vem na loja ---------- */
+
+.lv-cartoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .lv-cartoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lv-cartoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lv-cartao {
+  padding: 32px 28px;
+  border-radius: var(--lv-raio);
+  background: var(--lv-petroleo);
+  border: 1px solid rgb(102 223 199 / 0.14);
+}
+
+.lv-cartao-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: var(--lv-verde);
+  color: var(--lv-noite);
+}
+
+.lv-cartao-titulo {
+  margin: 0 0 10px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.lv-cartao p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lv-texto-escuro);
+}
+
+/* ---------- 4. Como funciona ---------- */
+
+.lv-passos {
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .lv-passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lv-passos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lv-passo {
+  padding: 28px 24px;
+  border-radius: var(--lv-raio);
+  background: rgb(13 19 31 / 0.55);
+}
+
+.lv-passo-numero {
+  display: block;
+  margin-bottom: 12px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--lv-verde);
+}
+
+.lv-passo-titulo {
+  margin: 0 0 10px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.lv-passo p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lv-texto-escuro);
+}
+
+/* ---------- 5. Lojas que criamos ---------- */
+
+.lv-lojas {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .lv-lojas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lv-loja {
+  overflow: hidden;
+  border-radius: var(--lv-raio);
+  background: var(--lv-nevoa);
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-loja-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.lv-loja-texto {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.lv-loja-texto p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.lv-loja-categoria {
+  font-size: 14px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lv-aco);
+}
+
+.lv-loja-nome {
+  margin: 0;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lv-loja-link {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--lv-noite);
+  text-decoration: underline;
+  text-decoration-color: var(--lv-verde);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.lv-loja-link:hover {
+  color: var(--lv-aco);
+}
+
+.lv-apoio {
+  margin: 40px 0 0;
+  text-align: center;
+  font-size: 18px;
+  color: #3a4656;
+}
+
+/* ---------- 6. Preço ---------- */
+
+/* Verde Pura com o padrão de "P" bem suave: textura que não disputa com o título */
+.lv-verde {
+  position: relative;
+  isolation: isolate;
+  background: var(--lv-verde);
+  color: var(--lv-noite);
+}
+
+.lv-verde::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 208 171 / 0.65), rgb(0 208 171 / 0.65)), var(--lv-padrao) center / cover;
+}
+
+.lv-verde .lv-subtitulo {
+  color: var(--lv-noite);
+}
+
+.lv-preco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.lv-preco .lv-titulo {
+  align-items: center;
+}
+
+.lv-preco-destaque {
+  margin: 0 0 -12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lv-preco-texto {
+  margin: 0;
+  max-width: 680px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .lv-preco-destaque {
+    font-size: 19px;
+  }
+
+  .lv-preco-texto {
+    font-size: 18px;
+  }
+}
+
+/* ---------- 5b. Depoimentos ---------- */
+
+/* Janela de largura total: sem container. --lv-dep-n = cartões visíveis */
+.lv-dep {
+  --lv-dep-n: 1;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .lv-dep {
+    --lv-dep-n: 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .lv-dep {
+    --lv-dep-n: 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  .lv-dep {
+    --lv-dep-n: 4;
+  }
+}
+
+@media (min-width: 1360px) {
+  .lv-dep {
+    --lv-dep-n: 5;
+  }
+}
+
+.lv-dep-janela {
+  position: relative;
+  overflow: hidden;
+  padding: 0 14px;
+  cursor: grab;
+  /* o dedo na vertical continua rolando a página */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Da tela média para cima, as setas ficam numa margem própria, fora dos cartões */
+@media (min-width: 768px) {
+  .lv-dep-janela {
+    padding: 0 76px;
+  }
+
+  /* As pontas dos cartões vizinhos somem no fundo, atrás das setas */
+  .lv-dep-janela::before,
+  .lv-dep-janela::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 96px;
+    pointer-events: none;
+  }
+
+  .lv-dep-janela::before {
+    left: 0;
+    background: linear-gradient(to right, var(--lv-noite) 30%, transparent);
+  }
+
+  .lv-dep-janela::after {
+    right: 0;
+    background: linear-gradient(to left, var(--lv-noite) 30%, transparent);
+  }
+}
+
+.lv-dep-arrastando {
+  cursor: grabbing;
+}
+
+.lv-dep-trilho {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.lv-dep-item {
+  flex: 0 0 calc(100% / var(--lv-dep-n));
+  min-width: 0;
+  padding: 0 10px;
+}
+
+/* Setas sobre as bordas, verdes com ícone Noite (manual) */
+.lv-dep-seta {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lv-verde);
+  color: var(--lv-noite);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lv-dep-seta:hover {
+  background: #fff;
+}
+
+.lv-dep-seta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.lv-dep-seta-ant {
+  left: 16px;
+}
+
+.lv-dep-seta-prox {
+  right: 16px;
+}
+
+@media (max-width: 767px) {
+  .lv-dep-seta {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lv-dep-seta-ant {
+    left: 6px;
+  }
+
+  .lv-dep-seta-prox {
+    right: 6px;
+  }
+}
+
+/* Bolinhas: área de toque de 24 px, bolinha de 10 px; a ativa vira pílula verde */
+.lv-dep-bolinhas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 32px;
+  padding: 0 24px;
+}
+
+.lv-dep-bolinha {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lv-dep-bolinha::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.28);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, background-color 0.25s;
+}
+
+.lv-dep-bolinha:hover::before {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.lv-dep-bolinha[aria-current="true"]::before {
+  width: 22px;
+  background: var(--lv-verde);
+}
+
+.lv-dep-bolinha:focus-visible {
+  outline: 2px solid var(--lv-verde);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+.lv-dep-item .lv-depoimento {
+  height: 100%;
+  margin: 0;
+}
+
+.lv-depoimento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 28px;
+  border-radius: var(--lv-raio);
+  background: var(--lv-petroleo);
+  border: 1px solid rgb(102 223 199 / 0.14);
+}
+
+.lv-depoimento-aspas {
+  color: var(--lv-verde);
+}
+
+.lv-depoimento blockquote {
+  margin: 0;
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.lv-depoimento-autor {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  color: var(--lv-texto-escuro);
+}
+
+.lv-depoimento-estrelas {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 6px;
+  color: #f5b301;
+}
+
+.lv-depoimento-autor strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+/* ---------- 7. Perguntas frequentes ---------- */
+
+.lv-faq {
+  display: grid;
+  gap: 40px 64px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .lv-faq {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.lv-faq-intro {
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3a4656;
+}
+
+.lv-faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lv-faq-item {
+  border-radius: var(--lv-raio);
+  background: #fff;
+  border: 1px solid #dde3e8;
+  overflow: hidden;
+}
+
+.lv-faq-item summary {
+  position: relative;
+  padding: 20px 56px 20px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lv-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lv-faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--lv-aco);
+}
+
+.lv-faq-item[open] summary {
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+.lv-faq-item[open] summary::after {
+  content: "−";
+  color: var(--lv-verde);
+}
+
+.lv-faq-item summary:focus-visible {
+  outline: 2px solid var(--lv-verde);
+  outline-offset: -2px;
+}
+
+.lv-faq-item p {
+  margin: 0;
+  padding: 20px 24px 24px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ---------- 8. Chamada final ---------- */
+
+.lv-final .lv-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.lv-final-texto {
+  margin: 0;
+  max-width: 720px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--lv-texto-escuro);
+}
+
+.lv-final-contato {
+  margin: 0;
+  font-size: 16px;
+  color: var(--lv-texto-escuro);
+}

@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 const SITE_URL = "https://puraweb.com.br";
 const TITLE = "Sites Profissionais e Landing Pages | Pura Web Agência Digital";
-const DESCRIPTION = "Sites profissionais a partir de R$ 490, em até 12x sem juros. Landing pages, sites institucionais e lojas virtuais rápidos e feitos para vender.";
+const DESCRIPTION = "Sites profissionais a partir de R$ 490, em até 12x sem juros. Landing pages, sites institucionais e lojas online rápidos e feitos para vender.";
 
 /** Imagem de compartilhamento (1200x630). Ao trocar a arte, troque também o
  *  nome do arquivo: WhatsApp e Facebook guardam a imagem pelo endereço. */
@@ -94,7 +94,7 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#empresa`,
       name: "Pura Web",
-      description: "Agência de Curitiba especializada em sites profissionais, landing pages e lojas virtuais para pequenas empresas.",
+      description: "Agência de Curitiba especializada em sites profissionais, landing pages e lojas online para pequenas empresas.",
       url: SITE_URL,
       logo: `${SITE_URL}/logo-color.png`,
       image: `${SITE_URL}${OG_IMAGE.url}`,

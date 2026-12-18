@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowDown, Star } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_URL, asset } from "@/lib/contact";
+import HeroStats from "./HeroStats";
 import "./Hero.css";
 
 /**
@@ -27,7 +28,7 @@ export default function Hero() {
 
           <div className="pw-hero-text">
             <p className="pw-hero-lead">
-              Há quase 20 anos ajudando nossos clientes e parceiros a vender mais. Criamos <strong>site, landing page e loja virtual</strong> para a sua empresa com o mesmo cuidado que já dedicamos a marcas como Assaí, McDonald&apos;s e Subway.
+              Há quase 20 anos ajudando nossos clientes e parceiros a vender mais. Criamos <strong>site, landing page e loja online</strong> para a sua empresa com o mesmo cuidado que já dedicamos a marcas como Assaí, McDonald&apos;s e Subway.
             </p>
 
             <div className="pw-hero-actions">
@@ -42,26 +43,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="pw-hero-stats">
-            <div className="pw-hero-stat">
-              <span className="pw-hero-stat-value">350+</span>
-              <span className="pw-hero-stat-label">Clientes atendidos</span>
-            </div>
-            <div className="pw-hero-stat">
-              <div className="pw-hero-stat-rating-row">
-                <Image src={asset("/people.png")} alt="" width={108} height={50} className="pw-hero-stat-people" />
-                <span className="pw-hero-stat-value">
-                  4,8<span className="pw-hero-stat-small">/5</span>
-                </span>
-                <span className="pw-hero-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
-                  ))}
-                </span>
-              </div>
-              <span className="pw-hero-stat-label">Avaliação dos clientes</span>
-            </div>
-          </div>
+          <HeroStats />
         </div>
 
         <figure className="pw-hero-visual" aria-hidden="true">

@@ -18,6 +18,7 @@
   # pasta) antes de ler estas regras; esta regra faz /diagnostico/ abrir a
   # página em vez de responder 403. O endereço oficial é /diagnostico/.
   RewriteRule ^diagnostico/?$ diagnostico.html [L]
+  RewriteRule ^loja-virtual/?$ loja-virtual.html [L]
 </IfModule>
 
 # Endereço inexistente mostra a página 404 do site, não a da hospedagem

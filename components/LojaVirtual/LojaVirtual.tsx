@@ -19,7 +19,7 @@ import LojaDepoimentos from "./LojaDepoimentos";
 import "./LojaVirtual.css";
 
 /**
- * Página de loja online (/loja-virtual/: o endereço ficou o mesmo), destino do
+ * Página de loja online (/loja-online/; até 18/12/2026 era /loja-virtual/), destino do
  * grupo "Loja virtual" do Google Ads. No site, o termo é sempre "loja online". Uma ação só: pedir a simulação grátis pelo WhatsApp.
  *
  * Textos, oferta e o que falta confirmar: Marketing Digital/paginas/loja-virtual.md

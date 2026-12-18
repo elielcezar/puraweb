@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   // Endereço oficial com barra, como o /diagnostico/ (ver public/.htaccess)
-  alternates: { canonical: "/loja-virtual/" },
+  alternates: { canonical: "/loja-online/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/loja-virtual/",
+    url: "/loja-online/",
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Pura Web",
@@ -46,11 +46,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": `${SITE_URL}/loja-virtual/#servico`,
+  "@id": `${SITE_URL}/loja-online/#servico`,
   name: "Criação de loja online",
   serviceType: "Criação de loja online",
   description: DESCRIPTION,
-  url: `${SITE_URL}/loja-virtual/`,
+  url: `${SITE_URL}/loja-online/`,
   provider: { "@id": `${SITE_URL}/#empresa` },
   areaServed: { "@type": "Country", name: "Brasil" },
   offers: {

@@ -10,8 +10,8 @@ import { scrollToSection} from "@/utils/helpers";
 
 const DRAWER_ANIMATION_MS = 250;
 
-/** Endereço da página de loja online (o caminho continua /loja-virtual/) */
-const LOJA_URL = "/loja-virtual/";
+/** Endereço da página de loja online (até 18/12/2026 era /loja-virtual/) */
+const LOJA_URL = "/loja-online/";
 
 /** Itens que rolam até uma seção da home */
 const SECOES = [
@@ -101,7 +101,7 @@ const Header = () => {
                   </a>
                 )
               )}
-              <a href={asset(LOJA_URL)} className={LINK_DESKTOP} aria-current={pathname?.startsWith("/loja-virtual") ? "page" : undefined}>
+              <a href={asset(LOJA_URL)} className={LINK_DESKTOP} aria-current={pathname?.startsWith("/loja-online") ? "page" : undefined}>
                 Loja Pronta
               </a>
             </nav>          

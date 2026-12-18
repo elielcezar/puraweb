@@ -10,13 +10,20 @@ declare global {
 }
 
 /**
- * Registra cada clique em link do WhatsApp como o evento `whatsapp_click` no
- * GA4, com o parâmetro `link_location` dizendo de onde veio o clique:
- * o `data-wa-local` mais próximo, senão o id da seção, senão header/footer.
- *
- * Para virar conversão: no GA4, marque `whatsapp_click` como evento principal
- * (Admin > Eventos) e importe-o no Google Ads. Se o Pixel da Meta for
- * instalado, o mesmo clique também vai como o evento padrão `Contact`.
+ * Conversão "Whatsapp (1)" do Google Ads (categoria Contacto), criada em
+ * 18/12/2026. É a conversão principal da conta; a "Whatsapp" importada do GA4
+ * fica como secundária, para o clique não contar duas vezes.
+ */
+const CONVERSAO_ADS_WHATSAPP = 'AW-1034915400/tYpwCJn7mc8dEMicvu0D';
+
+/**
+ * Registra cada clique em link do WhatsApp:
+ * - no GA4, como o evento `whatsapp_click`, com o parâmetro `link_location`
+ *   dizendo de onde veio o clique: o `data-wa-local` mais próximo, senão o id
+ *   da seção, senão header/footer;
+ * - no Google Ads, como conversão (CONVERSAO_ADS_WHATSAPP). Os links abrem em
+ *   outra aba, então não é preciso esperar o envio antes de sair da página;
+ * - no Pixel da Meta, se for instalado, como o evento padrão `Contact`.
  *
  * Um ouvinte só no documento cobre todos os links, inclusive os que forem
  * criados depois.
@@ -34,6 +41,7 @@ export default function WhatsappTracking() {
       const location = area?.dataset.waLocal || area?.id || area?.tagName.toLowerCase() || 'pagina';
 
       window.gtag?.('event', 'whatsapp_click', { link_location: location });
+      window.gtag?.('event', 'conversion', { send_to: CONVERSAO_ADS_WHATSAPP });
       window.fbq?.('track', 'Contact');
     };
 

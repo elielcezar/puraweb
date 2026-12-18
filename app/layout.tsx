@@ -146,6 +146,7 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-2K60RR663P');
+            gtag('config', 'AW-1034915400');
           `}
         </Script>
         <WhatsappTracking />

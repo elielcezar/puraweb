@@ -11,13 +11,6 @@ const nextConfig = {
   
   images: {
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'admin.notebookexpert.com.br',
-        pathname: '/wp-content/uploads/**',
-      },
-    ],
   },
 
   compiler: {
@@ -25,7 +18,7 @@ const nextConfig = {
   },
 
   experimental: {
-    optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
+    optimizePackageImports: ['lucide-react'],
   },
 
   // Headers para segurança e performance

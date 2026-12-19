@@ -39,6 +39,9 @@ const BrandsCarousel = () => {
         <h2 className="mb-4 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[48px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
           Grandes Marcas
         </h2>
+        <p className="text-2xl text-deepgray max-w-3xl mx-auto portrait:text-xl portrait:px-4">
+          Criamos site, landing page e loja online para a sua empresa com o mesmo cuidado que já dedicamos a marcas como Assaí, McDonald&apos;s e Subway.
+        </p>
       </div>
 
 

@@ -1,7 +1,5 @@
 'use client';
 import { WHATSAPP_URL } from "@/lib/contact";
-import { ShieldCheck, TrendingUp, DollarSign, Database, AlertCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 const Prevention = () => {
@@ -12,7 +10,7 @@ const Prevention = () => {
       <div className="container mx-auto portrait:px-0">
 
 
-        {/* Preventive Maintenance */}
+        {/* Escolha do modelo + exemplos de sites */}
         <div className="relative">
           
           <div className="text-center mb-10">            

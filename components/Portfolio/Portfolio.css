@@ -34,8 +34,8 @@
 /* Sobrescreve o estilo global de h2 (globals.css) */
 .pf .pf-title {
   max-width: 900px;
-  margin: auto;
-  padding-bottom: 40px;
+  margin: 0 auto;
+  padding-bottom: 0;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 78px;
@@ -56,14 +56,6 @@
   .pf .pf-title {
     font-size: 44px;
   }
-}
-
-.pf-bar {
-  width: 96px;
-  height: 4px;
-  margin: 0 auto;
-  border-radius: 4px;
-  background: hsl(var(--neongreen));
 }
 
 .pf-carousel {

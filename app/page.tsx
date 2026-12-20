@@ -11,6 +11,9 @@ import Portfolio from "@/components/Portfolio/Portfolio";
 import Numbers from "@/components/Numbers";
 import FAQ from "@/components/FAQ";
 import DiagnosticoChamada from "@/components/DiagnosticoChamada";
+import Planos from "@/components/Planos";
+import SobMedida from "@/components/SobMedida";
+import QualidadeSite from "@/components/QualidadeSite";
 
 export default function Home() {
   return (
@@ -26,6 +29,9 @@ export default function Home() {
         <Numbers />                         
         <Testimonials />
         <DiagnosticoChamada />
+        <Planos />
+        <SobMedida />
+        <QualidadeSite />
         <FAQ />
         <BrandsCarousel /> 
       </main>      

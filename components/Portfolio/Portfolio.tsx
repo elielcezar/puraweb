@@ -7,6 +7,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import PortfolioModal from "./PortfolioModal";
 import { portfolioItems, type PortfolioItem } from "@/lib/portfolio";
 import { asset } from "@/lib/contact";
+import TracoCurvo from "@/components/TracoCurvo";
 
 import "./Portfolio.css";
 
@@ -49,7 +50,7 @@ export default function Portfolio() {
       <div className="pf-head">
         <p className="pf-kicker">Muito além de um site bonito:</p>
         <h2 className="pf-title">uma estrutura pensada para você vender mais</h2>
-        <div className="pf-bar" aria-hidden />
+        <TracoCurvo className="mx-auto" />
       </div>
 
       {/* No desktop o carrossel ocupa a largura toda da tela */}

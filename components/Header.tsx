@@ -107,7 +107,7 @@ const Header = () => {
             </nav>          
             <div className="landscape:w-[20%] flex justify-end">
               <a href={asset("/diagnostico/")} className="landscape:w-[210px] flex items-center justify-center gap-2 text-white text-md font-bold transition-colors bg-neongreen hover:bg-deepgray px-4 py-2 rounded-full border-2 border-neongreen hover:border-white portrait:py-1 portrait:px-3 portrait:mr-9 portrait:text-[14px]">      
-                Teste seu site <Send className="w-5 h-5 portrait:hidden" />
+                Diagnóstico grátis <Send className="w-5 h-5 portrait:hidden" />
               </a>
             </div>
           </div>
@@ -188,7 +188,7 @@ const Header = () => {
                     onClick={handleCloseDrawer}
                   >
                     <Send className="w-5 h-5" />
-                    <span>Teste seu site</span>
+                    <span>Diagnóstico grátis</span>
                   </a>
                 </nav>               
               </aside>

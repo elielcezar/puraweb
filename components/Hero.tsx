@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Search } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_URL, asset } from "@/lib/contact";
 import HeroStats from "./HeroStats";
@@ -9,6 +9,10 @@ import "./Hero.css";
  * Hero com os elementos do elielcezar.com (título, texto, prints de projetos
  * em janela e números), na identidade da Pura Web: título, texto e números
  * na coluna da esquerda, prints na da direita.
+ *
+ * Abaixo dos números, os selos de parceiro Google e Meta. No fim do hero, em
+ * largura total, um cartão que simula a pesquisa do cliente pelo nome da
+ * empresa (ilustração, escondida dos leitores de tela).
  *
  * Sem animação de entrada no título: ele é o maior elemento da tela e precisa
  * aparecer sem esperar o JavaScript. Os prints entram em leque só com CSS
@@ -44,6 +48,21 @@ export default function Hero() {
           </div>
 
           <HeroStats />
+
+          <div className="pw-hero-parceiros">
+            <div className="pw-hero-selos">
+              <span className="pw-hero-selo">
+                <Image src={asset("/parceiro-google.png")} alt="Google Partner" width={166} height={72} />
+              </span>
+              <span className="pw-hero-selo">
+                <Image src={asset("/parceiro-meta.png")} alt="Meta Business Partner" width={166} height={72} />
+              </span>
+            </div>
+            <p className="pw-hero-parceiros-texto">
+              <strong>Agência parceira Google e Meta</strong>
+              Estratégia, design e tecnologia no mesmo time.
+            </p>
+          </div>
         </div>
 
         <figure className="pw-hero-visual" aria-hidden="true">
@@ -73,6 +92,42 @@ export default function Hero() {
             />
           </div>
         </figure>
+
+        <div className="pw-hero-busca">
+          <p className="pw-hero-busca-texto">
+            Antes de fechar negócio, o cliente pesquisa pelo nome da sua empresa no Google. Se ele fizer isso hoje,
+            <strong className="pw-hero-busca-pergunta">
+              O que ele encontra?
+              <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 14 C 70 4, 160 2, 297 10" />
+              </svg>
+            </strong>
+          </p>
+
+          <div className="pw-serp" aria-hidden="true">
+            <div className="pw-serp-barra">
+              <Search size={18} />
+              <span>sua empresa endereço</span>
+              <i className="pw-serp-cursor" />
+            </div>
+
+            <div className="pw-serp-resultado">
+              <span className="pw-serp-selo">Seu site aqui</span>
+              <div className="pw-serp-topo">
+                <span className="pw-serp-favicon">SE</span>
+                <span className="pw-serp-url">suaempresa.com.br</span>
+              </div>
+              <p className="pw-serp-titulo">Sua Empresa | Tradição e qualidade desde 2008</p>
+              <p className="pw-serp-desc">Conheça nossa história, nossos serviços e nossa equipe.</p>
+              <p className="pw-serp-links">
+                <span>Sobre nós</span>
+                <span>Serviços</span>
+                <span>Equipe</span>
+                <span>Contato</span>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

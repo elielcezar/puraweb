@@ -274,3 +274,255 @@
   gap: 2px;
   color: #fbbf24;
 }
+
+/* ------------------------------------------- selos de parceiro (Google/Meta) -- */
+
+.pw-hero-parceiros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.pw-hero-selos {
+  display: flex;
+  gap: 12px;
+}
+
+/* Os logos são PNG transparentes e o da Meta tem texto escuro: vão sobre um
+   cartão branco */
+.pw-hero-selo {
+  display: flex;
+  padding: 5px 7px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pw-hero-selo img {
+  display: block;
+  width: 92px;
+  height: auto;
+}
+
+.pw-hero-parceiros-texto {
+  flex: 1 1 220px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c3cad6;
+}
+
+.pw-hero-parceiros-texto strong {
+  font-size: 18px;
+  color: #fff;
+}
+
+/* ---------------------- "O que ele encontra?": a pesquisa pelo nome da empresa -- */
+
+/* Cartão branco em largura total, no fim do hero (ocupa as duas colunas) */
+.pw-hero-busca {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: #fff;
+  color: #0b0f19;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 768px) {
+  .pw-hero-busca {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: 56px;
+    padding: 36px 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-hero-busca {
+    margin-top: 100px;
+  }
+}
+
+/* Parágrafo comum do site: o mesmo tamanho do texto do hero (20px, 18px no
+   celular), na cor de texto das seções claras */
+.pw-hero-busca-texto {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: hsl(var(--deepgray));
+}
+
+@media (max-width: 767px) {
+  .pw-hero-busca-texto {
+    font-size: 18px;
+  }
+}
+
+.pw-hero-busca-pergunta {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(39px, 3.9vw, 54.6px);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #0b0f19;
+}
+
+/* Traço verde curvo embaixo da pergunta, da largura do texto (o SVG estica) */
+.pw-hero-busca-pergunta svg {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.pw-hero-busca-pergunta svg path {
+  fill: none;
+  stroke: hsl(var(--neongreen));
+  stroke-width: 5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Ilustração: barra de pesquisa e o resultado do "seu site" */
+.pw-serp {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.pw-serp-barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 1px solid #dde3ea;
+  border-radius: 999px;
+  background: #f2f5f7;
+  font-size: 17px;
+  color: #0b0f19;
+}
+
+.pw-serp-barra svg {
+  flex: none;
+  color: #4c6e82;
+}
+
+.pw-serp-cursor {
+  width: 2px;
+  height: 22px;
+  margin-left: -8px;
+  background: #0b0f19;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pw-serp-cursor {
+    animation: pw-serp-piscar 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes pw-serp-piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.pw-serp-resultado {
+  position: relative;
+  padding: 20px 22px 18px;
+  border: 2px solid hsl(var(--neongreen));
+  border-radius: 16px;
+  background: linear-gradient(180deg, hsl(var(--neongreen) / 0.1) 0%, #fff 70%);
+  box-shadow: 0 16px 34px -18px hsl(var(--neongreen) / 0.7);
+}
+
+.pw-serp-selo {
+  position: absolute;
+  top: -13px;
+  right: 22px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: hsl(var(--neongreen));
+  color: #0b0f19;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pw-serp-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.pw-serp-favicon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0b0f19;
+  color: hsl(var(--neongreen));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pw-serp-url {
+  font-size: 14px;
+  color: #2f7d4f;
+}
+
+.pw-serp-resultado p {
+  margin: 0;
+}
+
+.pw-serp-titulo {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1a0dab;
+}
+
+.pw-serp-desc {
+  margin-top: 6px !important;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.pw-serp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px !important;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a0dab;
+}
+
+@media (max-width: 479px) {
+  .pw-hero-busca {
+    padding: 24px 18px;
+  }
+
+  .pw-serp-barra {
+    font-size: 16px;
+  }
+
+  .pw-serp-titulo {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,312 @@
+/*
+ * Bloco de preços sob medida (components/SobMedida.tsx), depois das tabelas
+ * de planos. Fundo branco; à direita, um painel em Névoa com as etapas e a
+ * divisão do pagamento. Mesma marca das tabelas: Noite nos textos, Verde Pura
+ * nos destaques e botões (texto Noite), Oswald 700 em caixa alta no título e
+ * Just Another Hand no subtítulo. O h2 global (globals.css) é redefinido aqui.
+ */
+
+.pw-sm {
+  --sm-noite: #0b0f19;
+  --sm-mudo: #5b6675;
+  --sm-linha: #e3e8ee;
+  --sm-verde: hsl(var(--neongreen));
+
+  padding: clamp(72px, 8vw, 112px) 24px;
+  background: #fff;
+  color: var(--sm-noite);
+}
+
+.pw-sm-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .pw-sm-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 72px;
+  }
+}
+
+.pw-sm-copy {
+  min-width: 0;
+}
+
+/* ------------------------------------------------------- texto, à esquerda -- */
+
+.pw-sm-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pw-sm-kicker-icone {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sm-verde);
+  color: var(--sm-noite);
+}
+
+.pw-sm-titulo {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 24px;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.pw-sm-script {
+  margin-bottom: 4px;
+  font-family: 'Just Another Hand', cursive;
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sm-verde);
+}
+
+.pw-sm-titulo-main {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--sm-noite);
+}
+
+.pw-sm-lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: hsl(var(--deepgray));
+}
+
+@media (max-width: 767px) {
+  .pw-sm-lead {
+    font-size: 18px;
+  }
+}
+
+.pw-sm-lista {
+  max-width: 600px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sm-linha);
+}
+
+.pw-sm-lista li {
+  display: grid;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sm-linha);
+}
+
+@media (min-width: 560px) {
+  .pw-sm-lista li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+.pw-sm-lista strong {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--sm-noite);
+}
+
+.pw-sm-lista span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sm-mudo);
+}
+
+.pw-sm-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: 36px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--sm-verde);
+  color: var(--sm-noite);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pw-sm-botao:hover {
+  background: var(--sm-noite);
+  color: #fff;
+}
+
+.pw-sm-botao:focus-visible {
+  outline: 2px solid var(--sm-noite);
+  outline-offset: 3px;
+}
+
+@media (max-width: 479px) {
+  .pw-sm-botao {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------- painel, à direita -- */
+
+.pw-sm-painel {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 28px;
+  background: #f2f5f7;
+}
+
+/* Linha do tempo: um ponto por etapa, ligados por uma linha; o último, cheio */
+.pw-sm-passos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-sm-passo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 30px;
+}
+
+.pw-sm-passo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--sm-noite);
+  border-radius: 50%;
+  background: #f2f5f7;
+}
+
+.pw-sm-passo:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  right: -16px;
+  height: 2px;
+  background: var(--sm-noite);
+}
+
+.pw-sm-passo:last-child::before {
+  border-color: var(--sm-verde);
+  background: var(--sm-verde);
+}
+
+.pw-sm-passo strong {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--sm-noite);
+}
+
+.pw-sm-passo span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--sm-mudo);
+}
+
+/* Divisão do pagamento: dois blocos colados, o primeiro cheio e o segundo
+   com borda tracejada */
+.pw-sm-pagamentos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 36px;
+}
+
+.pw-sm-pag {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 22px;
+}
+
+.pw-sm-pag p {
+  margin: 0;
+}
+
+.pw-sm-pag-inicio {
+  border-radius: 18px 0 0 18px;
+  background: var(--sm-verde);
+  color: var(--sm-noite);
+}
+
+.pw-sm-pag-entrega {
+  border: 2px dashed var(--sm-verde);
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+  background: #fff;
+  color: var(--sm-noite);
+}
+
+.pw-sm-pag-rotulo {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pw-sm-pag-valor {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.pw-sm-pag-detalhe {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pw-sm-pag-inicio .pw-sm-pag-detalhe {
+  color: rgb(11 15 25 / 0.75);
+}
+
+.pw-sm-pag-entrega .pw-sm-pag-detalhe {
+  color: var(--sm-mudo);
+}
+
+.pw-sm-nota {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--sm-mudo);
+}
+
+@media (max-width: 479px) {
+  .pw-sm {
+    padding-inline: 16px;
+  }
+
+  .pw-sm-pag {
+    padding: 20px 16px;
+  }
+}

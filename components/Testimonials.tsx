@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from "framer-motion";
+import TracoCurvo from "@/components/TracoCurvo";
 import { Star, Quote } from "lucide-react";
 import { DEPOIMENTOS, type Depoimento } from "@/lib/depoimentos";
 
@@ -49,10 +50,10 @@ const TestimonialCard = ({ testimonial, className }: { testimonial: Testimonial;
                     <p className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
                         Centenas de clientes
                     </p>
-                    <h2 className="mb-6 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[64px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
+                    <h2 className="mb-0 mx-auto font-oswald text-[64px] md:text-[96px] leading-tight portrait:text-[64px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
                         satisfeitos
                     </h2>
-                    <div className="h-1 w-24 bg-neongreen mx-auto mb-6 rounded" />
+                    <TracoCurvo className="mx-auto mb-5" />
                     <div className="inline-flex items-center gap-2 bg-card border border-border rounded-full px-6 py-3 shadow-sm mb-0">
                         <Star className="w-6 h-6 fill-amber-400 text-amber-400" />
                         <Star className="w-6 h-6 fill-amber-400 text-amber-400" />

@@ -1,6 +1,7 @@
 'use client';
 import { WHATSAPP_URL } from "@/lib/contact";
 import { motion } from "framer-motion";
+import TracoCurvo from "@/components/TracoCurvo";
 
 const Prevention = () => {
  
@@ -17,10 +18,10 @@ const Prevention = () => {
             <p className="mx-auto leading-none font-pacifico text-neongreen text-[4rem] portrait:text-[2.75rem] mb-[-20px] portrait:mb-[-10px]">
               Escolha o que mais combina com
             </p>
-            <h2 className="mb-6 mx-auto font-oswald text-[96px] leading-tight portrait:text-[58px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
+            <h2 className="mb-0 mx-auto font-oswald text-[96px] leading-tight portrait:text-[58px]" style={{ textShadow: '5px 5px 5px rgba(0, 0, 0, 0.15)', letterSpacing: '-3px' }}>
               a sua empresa
             </h2>
-            <div className="h-1 w-24 bg-neongreen mx-auto mb-6 rounded" />
+            <TracoCurvo className="mx-auto mb-5" />
             <p className="text-2xl text-deepgray max-w-3xl mx-auto portrait:text-xl portrait:px-4">
                 Temos modelos prontos para todos os tipos de negócio, mas se você preferir, também <strong className="font-oswald uppercase">criamos seu site do zero</strong>.
               </p>

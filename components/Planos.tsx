@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { whatsappLink } from "@/lib/contact";
 import "./Planos.css";
 
@@ -9,7 +10,7 @@ import "./Planos.css";
  * para serem ajustados sem mexer na marcação.
  */
 
-type Plano = {
+export type Plano = {
   /** Usado no atributo de rastreio do clique no WhatsApp */
   slug: string;
   nome: string;
@@ -27,7 +28,8 @@ type Plano = {
   selo?: string;
 };
 
-const PLANOS_SITE_NOVO: Plano[] = [
+// Exportadas para a página /precos/ montar o texto e o JSON-LD com os mesmos valores
+export const PLANOS_SITE_NOVO: Plano[] = [
   {
     slug: "essencial",
     nome: "Essencial",
@@ -75,7 +77,7 @@ const PLANOS_SITE_NOVO: Plano[] = [
   },
 ];
 
-const PLANOS_SITE_EXISTENTE: Plano[] = [
+export const PLANOS_SITE_EXISTENTE: Plano[] = [
   {
     slug: "cuidado",
     nome: "Plano Cuidado",
@@ -149,7 +151,7 @@ function CardPlano({ plano, termo }: { plano: Plano; termo: Termo }) {
         data-wa-local={`plano-${slug}`}
         className="pw-pl-botao"
       >
-        <i className="fab fa-whatsapp" aria-hidden />
+        <FaWhatsapp size={22} aria-hidden />
         Quero este {termo}
       </a>
     </article>

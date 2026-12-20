@@ -1,0 +1,473 @@
+/*
+ * Páginas internas (/criacao-de-sites/, /landing-page/, /precos/, /portfolio/,
+ * /sobre/, /blog/, /privacidade/). O visual vem das classes lv-* de
+ * components/LojaVirtual/LojaVirtual.css; aqui só o que as páginas precisam e
+ * a loja não tem. O wrapper .lv (variáveis de cor) é montado por PaginaInterna.
+ */
+
+/* ---------- Topo de uma coluna ---------- */
+
+.pg-topo-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 128px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 1024px) {
+  .pg-topo-inner {
+    padding-top: 168px;
+    padding-bottom: 96px;
+  }
+}
+
+.pg-topo .lv-abertura {
+  max-width: 720px;
+}
+
+.pg-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .pg-acoes .lv-btn {
+    width: 100%;
+  }
+}
+
+/* Título longo (artigos): menor que o padrão de 96px */
+.pg-titulo-menor .lv-titulo-main,
+.lv-topo .pg-titulo-menor .lv-titulo-main {
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+.pg-estreita {
+  max-width: 800px;
+}
+
+/* ---------- Texto corrido (privacidade, artigos, sobre) ---------- */
+
+.pg-prosa {
+  font-size: 18px;
+  line-height: 1.75;
+  color: #2b3442;
+}
+
+.pg-prosa p {
+  margin: 0 0 20px;
+}
+
+/* o h2 global do site (globals.css) força cor, tamanho e margem */
+.pg-prosa h2 {
+  margin: 52px 0 16px;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--lv-noite);
+}
+
+.pg-prosa h2:first-child {
+  margin-top: 0;
+}
+
+.pg-prosa h3 {
+  margin: 32px 0 10px;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--lv-noite);
+}
+
+.pg-prosa ul,
+.pg-prosa ol {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+/* o reset do Tailwind remove os marcadores das listas */
+.pg-prosa ul {
+  list-style: disc;
+}
+
+.pg-prosa ol {
+  list-style: decimal;
+}
+
+.pg-prosa li::marker {
+  color: var(--lv-verde);
+}
+
+.pg-prosa li {
+  margin-bottom: 10px;
+}
+
+.pg-prosa strong {
+  font-weight: 700;
+  color: var(--lv-noite);
+}
+
+.pg-prosa a,
+.pg-faq-resposta a,
+.lv-final-contato a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lv-verde);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.pg-prosa a:hover,
+.pg-faq-resposta a:hover {
+  color: var(--lv-aco);
+}
+
+.lv-final-contato a:hover {
+  color: var(--lv-verde);
+}
+
+.pg-data {
+  margin: 0 0 32px;
+  font-size: 15px;
+  color: var(--lv-aco);
+}
+
+/* Resposta do FAQ: o estilo do <p> da loja, mas aceita links e vários parágrafos */
+.pg-faq-resposta {
+  padding: 20px 24px 24px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.pg-faq-resposta p {
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.pg-faq-resposta p:last-child {
+  margin-bottom: 0;
+}
+
+/* Caixa de destaque dentro de um texto ou de um bloco claro */
+.pg-nota {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--lv-verde);
+  border-radius: 0 var(--lv-raio) var(--lv-raio) 0;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3a4656;
+}
+
+.pg-nota p {
+  margin: 0;
+}
+
+/* ---------- Tabela comparativa ---------- */
+
+.pg-tabela-janela {
+  overflow-x: auto;
+  border-radius: var(--lv-raio);
+  border: 1px solid #dde3e8;
+  background: #fff;
+}
+
+.pg-tabela {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.pg-tabela th,
+.pg-tabela td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.pg-tabela thead th {
+  background: var(--lv-noite);
+  color: #fff;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.pg-tabela tbody th {
+  font-weight: 700;
+  color: var(--lv-noite);
+  width: 22%;
+}
+
+.pg-tabela tbody tr:last-child th,
+.pg-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Números ---------- */
+
+.pg-numeros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .pg-numeros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pg-numeros li {
+  padding: 28px 24px;
+  border-radius: var(--lv-raio);
+  background: var(--lv-petroleo);
+  text-align: center;
+}
+
+.pg-numeros strong {
+  display: block;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--lv-verde);
+}
+
+.pg-numeros span {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--lv-texto-escuro);
+}
+
+/* ---------- Grade de projetos (portfólio) ---------- */
+
+@media (min-width: 1024px) {
+  .pg-grade-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pg-grade-3 .lv-loja-nome {
+  font-size: 28px;
+}
+
+.pg-grade-3 .lv-loja-texto {
+  padding: 24px;
+}
+
+.pg-loja-semlink {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 15px !important;
+  color: var(--lv-aco);
+}
+
+/* ---------- Blog ---------- */
+
+.pg-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .pg-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pg-post {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 28px;
+  border-radius: var(--lv-raio);
+  background: #fff;
+  border: 1px solid #dde3e8;
+}
+
+.pg-post-meta {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lv-aco);
+}
+
+.pg-post h2 {
+  margin: 0;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--lv-noite);
+}
+
+.pg-post p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3a4656;
+}
+
+.pg-post a.pg-post-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 700;
+  color: var(--lv-noite);
+  text-decoration: underline;
+  text-decoration-color: var(--lv-verde);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.pg-post a.pg-post-link:hover {
+  color: var(--lv-aco);
+}
+
+.pg-post-assinatura {
+  margin: 0 0 32px;
+  font-size: 15px;
+  color: var(--lv-aco);
+}
+
+/* ---------- Migalhas ---------- */
+
+.pg-migalhas ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 15px;
+  color: var(--lv-texto-escuro);
+}
+
+.pg-migalhas li + li::before {
+  content: "›";
+  margin-right: 8px;
+  color: var(--lv-verde);
+}
+
+.pg-migalhas a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pg-migalhas a:hover {
+  color: var(--lv-verde);
+}
+
+/* ---------- Links para outras páginas ---------- */
+
+.pg-relacionados {
+  margin-top: 56px;
+}
+
+.pg-relacionados p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lv-aco);
+}
+
+.pg-relacionados ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-relacionados a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--lv-noite);
+  font-weight: 600;
+  color: var(--lv-noite);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pg-relacionados a:hover {
+  background: var(--lv-verde);
+  border-color: var(--lv-verde);
+}
+
+.pg-relacionados a:focus-visible {
+  outline: 2px solid var(--lv-noite);
+  outline-offset: 3px;
+}
+
+/* Sobre o fundo escuro */
+.lv-escuro .pg-relacionados a,
+.lv-petroleo .pg-relacionados a {
+  border-color: rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+
+.lv-escuro .pg-relacionados a:hover,
+.lv-petroleo .pg-relacionados a:hover {
+  color: var(--lv-noite);
+}
+
+/* ---------- Preço (faixa verde) ---------- */
+
+.pg-preco-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pg-preco-acoes .lv-btn-outline {
+  border-color: var(--lv-noite);
+  color: var(--lv-noite);
+}
+
+.pg-preco-acoes .lv-btn-outline:hover {
+  background: var(--lv-noite);
+  border-color: var(--lv-noite);
+  color: #fff;
+}
+
+/* Passos com 3 itens: três colunas no desktop, sem sobrar espaço vazio */
+@media (min-width: 1024px) {
+  .lv-passos.pg-passos-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

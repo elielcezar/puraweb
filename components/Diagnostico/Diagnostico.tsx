@@ -398,7 +398,8 @@ function Formulario({ onEnviado }: { onEnviado: (id: string, host: string) => vo
 
         <p className="dg-privacidade">
           Usamos seus dados só para falar com você sobre o diagnóstico. Não compartilhamos com ninguém, e você pode
-          pedir para apagar quando quiser pelo contato@puraweb.com.br.
+          pedir para apagar quando quiser pelo contato@puraweb.com.br. Leia a{" "}
+          <a href={asset("/privacidade/")}>Política de Privacidade</a>.
         </p>
       </form>
 

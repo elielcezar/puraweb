@@ -71,7 +71,7 @@
 }
 
 .pw-pl-script {
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   font-weight: 400;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1;
@@ -82,7 +82,7 @@
 }
 
 .pw-pl-titulo-main {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(44px, 6vw, 80px);
@@ -181,7 +181,7 @@
   margin: 0 0 22px;
   padding-bottom: 18px;
   text-align: center;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 26px;
   line-height: 1.1;
@@ -223,7 +223,7 @@
   display: flex;
   align-items: baseline;
   gap: 4px;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 64px;
   line-height: 1.1;
@@ -238,7 +238,7 @@
 
 .pw-pl-sufixo {
   margin-left: 2px;
-  font-family: 'Roboto', sans-serif;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 500;
   letter-spacing: 0;
@@ -299,8 +299,8 @@
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
-.pw-pl-botao i {
-  font-size: 22px;
+.pw-pl-botao svg {
+  flex: none;
 }
 
 .pw-pl-botao:hover {

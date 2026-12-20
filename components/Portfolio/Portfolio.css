@@ -18,7 +18,7 @@
 
 .pf-kicker {
   margin: 0 0 -12px;
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   /* Just Another Hand: 64px/64px (44px no celular) */
   font-size: 64px;
   line-height: 1;
@@ -36,7 +36,7 @@
   max-width: 900px;
   margin: 0 auto;
   padding-bottom: 0;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 78px;
   line-height: 1.1;
@@ -243,7 +243,7 @@
 }
 
 .pf-item-title {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 600;
   font-size: 20px;
   letter-spacing: 0.01em;
@@ -312,6 +312,96 @@
 .pf-cta .pw-btn {
   padding-block: 10px;
   line-height: 1.3;
+  text-align: center;
+}
+
+/* Lista em texto de todos os projetos: fechada por padrão, mas no HTML da página */
+.pf-lista {
+  max-width: 1100px;
+  margin: 56px auto 0;
+  padding: 0 16px;
+}
+
+.pf-lista summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 10px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #c3cad6;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--neongreen));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.pf-lista summary:hover {
+  color: #fff;
+}
+
+.pf-lista summary:focus-visible {
+  outline: 2px solid hsl(var(--neongreen));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pf-lista ul {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 28px 40px;
+}
+
+@media (min-width: 768px) {
+  .pf-lista ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-lista h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.pf-lista h3 span {
+  margin-left: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: hsl(var(--neongreen));
+}
+
+.pf-lista li p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #c3cad6;
+}
+
+.pf-lista li a,
+.pf-lista-todos a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--neongreen));
+  text-underline-offset: 4px;
+}
+
+.pf-lista li a:hover,
+.pf-lista-todos a:hover {
+  color: hsl(var(--neongreen));
+}
+
+.pf-lista-todos {
+  margin: 36px 0 0;
   text-align: center;
 }
 

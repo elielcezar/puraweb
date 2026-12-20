@@ -117,6 +117,8 @@ const TestimonialCard = ({ testimonial, className }: { testimonial: Testimonial;
                             alt="Google"
                             width="80"
                             height="26"
+                            loading="lazy"
+                            decoding="async"
                         />
                         <span className="text-sm font-medium text-foreground">Empresa Verificada</span>
                     </div>

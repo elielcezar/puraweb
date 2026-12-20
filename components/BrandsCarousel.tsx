@@ -63,7 +63,10 @@ const BrandsCarousel = () => {
                     // Só a primeira aparição de cada marca tem alt; as repetições da faixa
                     // são decorativas
                     alt={brands.findIndex((b) => b.name === brand.name) === index ? `Logo ${brand.name}` : ""}
-
+                    // lazy: a faixa é a última seção; sem isso os 7 logos eram
+                    // pré-carregados no começo da página
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-[90px] max-w-[200] portrait:max-w-[150px]"
                   />
                 </div>

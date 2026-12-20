@@ -213,7 +213,7 @@
 
 .pf-modal-info h3 {
   margin: 0;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-size: clamp(32px, 3vw, 44px);
   line-height: 1.1;
   font-weight: 700;

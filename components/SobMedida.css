@@ -68,7 +68,7 @@
 
 .pw-sm-script {
   margin-bottom: 4px;
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   font-weight: 400;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1;
@@ -78,7 +78,7 @@
 }
 
 .pw-sm-titulo-main {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1.05;
@@ -275,7 +275,7 @@
 }
 
 .pw-sm-pag-valor {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: clamp(32px, 3.6vw, 46px);
   line-height: 1.1;

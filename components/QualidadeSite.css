@@ -49,7 +49,7 @@
 
 .pw-ql-script {
   margin-bottom: 4px;
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   font-weight: 400;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1;
@@ -59,7 +59,7 @@
 }
 
 .pw-ql-titulo-main {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: clamp(40px, 5.2vw, 72px);
   line-height: 1.05;
@@ -125,7 +125,7 @@
 /* o h3 herda a fonte e a cor do site: aqui é redefinido */
 .pw-ql-card-titulo {
   margin: 0;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 26px;
   line-height: 1.15;

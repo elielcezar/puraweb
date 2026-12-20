@@ -57,7 +57,7 @@
 }
 
 .pw-hero-title-script {
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   font-weight: 400;
   /* Just Another Hand: 64px/64px (44px no celular) */
   font-size: 64px;
@@ -72,7 +72,7 @@
 }
 
 .pw-hero-title-main {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(46px, 5.4vw, 84px);
@@ -240,7 +240,7 @@
 }
 
 .pw-hero-stat-value {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 38px;
   line-height: 1.1;
@@ -370,7 +370,7 @@
   width: fit-content;
   max-width: 100%;
   margin-top: 10px;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-size: clamp(39px, 3.9vw, 54.6px);
   line-height: 1.2;
   letter-spacing: -0.005em;

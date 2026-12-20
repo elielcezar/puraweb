@@ -1,4 +1,5 @@
 'use client';
+import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_URL } from "@/lib/contact";
 import { motion } from "framer-motion";
 import TracoCurvo from "@/components/TracoCurvo";
@@ -35,7 +36,7 @@ const Prevention = () => {
               </a>*/}
 
               <a  href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-transparent text-neongreen border-2 border-neongreen py-4 px-4 btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
-                <i className="fab fa-whatsapp text-2xl"></i>
+                <FaWhatsapp className="text-2xl" aria-hidden />
                 <span>Solicite uma simulação GRÁTIS!</span>
               </a>
             </div>      
@@ -48,9 +49,15 @@ const Prevention = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >            
-                <img 
+                {/* lazy: sem ele o navegador baixa a imagem no começo da página, e as
+                    duas versões (celular e computador) são baixadas em todo aparelho */}
+                <img
                   src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/portfolios-mob.webp`}
-                  alt="Exemplos de sites criados pela Pura Web"  
+                  alt="Exemplos de sites criados pela Pura Web"
+                  width={375}
+                  height={411}
+                  loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
 
@@ -61,14 +68,18 @@ const Prevention = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >            
-                <img 
+                <img
                   src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/portfolios.webp`}
-                  alt="Exemplos de sites criados pela Pura Web"  
+                  alt="Exemplos de sites criados pela Pura Web"
+                  width={1579}
+                  height={420}
+                  loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
             </div>
 
-            <img src="/splash.png" alt="" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
+            <img src="/splash.png" alt="" width={283} height={289} loading="lazy" decoding="async" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
         </div>
       </div>
     </section>

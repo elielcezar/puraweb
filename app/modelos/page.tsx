@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { PointerIcon, BookImage, Globe } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const TITLE = "Modelos de Site | Pura Web Agência Digital";
 const DESCRIPTION = "Escolha entre modelos de página validados para vender mais. A Pura Web adapta o modelo ao seu negócio e coloca o site no ar, configurado e otimizado.";
@@ -94,7 +95,7 @@ export default function ModelosPage() {
            {/* CTA WhatsApp */}
             <div className="flex justify-center gap-8 w-full max-w-[700px] mx-auto mt-10">             
               <a  href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="py-4 px-8 btn-wpp bg-transparent border-3 border-neongreen hover:text-white hover:bg-neongreen hover:border-neongreen shadow-[0px_5px_25px_rgb(23_207_198_/_50%)] transition-all duration-300 hover:bg-neongreen/90">
-                <i className="fab fa-whatsapp text-2xl"></i>
+                <FaWhatsapp className="text-2xl" aria-hidden />
                 <span>Solicite uma simulação GRÁTIS!</span>
               </a>
 

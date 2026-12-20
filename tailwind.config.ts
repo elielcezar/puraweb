@@ -18,14 +18,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        roboto: ['Roboto', 'sans-serif'],
-        pacifico: ['"Just Another Hand"', 'cursive'], // teste: Just Another Hand no lugar da Pacifico
-        bowlby: ['Bowlby One', 'sans-serif'],
-        bowlbysc: ['Bowlby One SC', 'sans-serif'],
-        google: ['Google Sans', 'sans-serif'],
-        archivo: ['Archivo Black', 'sans-serif'],
-        oswald: ['Oswald', 'sans-serif'],
-        stacksansnotch: ['Stack Sans Notch', 'sans-serif'],
+        // As fontes vêm do next/font em app/layout.tsx (variáveis --font-*)
+        pacifico: ['var(--font-hand)', '"Just Another Hand"', 'cursive'],
+        oswald: ['var(--font-oswald)', 'Oswald', 'sans-serif'],
       },
       colors: {
         deepblue: "hsl(var(--deepblue))",

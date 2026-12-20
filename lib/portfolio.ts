@@ -38,6 +38,14 @@ const img = (id: string, count: number) => ({
   images: Array.from({ length: count }, (_, i) => `${BASE}/${id}-${i + 1}.webp`),
 });
 
+/** A descrição sem as marcas HTML, para listas de texto (home e /portfolio/) */
+export const descricaoTexto = (item: PortfolioItem) =>
+  item.description
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .trim();
+
 export const portfolioItems: PortfolioItem[] = [
   {
     id: 'assai',

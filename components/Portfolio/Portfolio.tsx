@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Gauge } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import PortfolioModal from "./PortfolioModal";
-import { portfolioItems, type PortfolioItem } from "@/lib/portfolio";
+import { descricaoTexto, portfolioItems, type PortfolioItem } from "@/lib/portfolio";
 import { asset } from "@/lib/contact";
 import TracoCurvo from "@/components/TracoCurvo";
 
@@ -117,6 +117,31 @@ export default function Portfolio() {
           Faça um diagnóstico do seu site GRÁTIS
         </a>
       </div>
+
+      {/* O texto de cada projeto também fica no HTML da página (o modal só
+          monta o texto depois do clique): o Google e as IAs leem a lista
+          sem clicar, e a pessoa abre se quiser. */}
+      <details className="pf-lista">
+        <summary>Ver a descrição de todos os projetos</summary>
+        <ul>
+          {portfolioItems.map((item) => (
+            <li key={item.id}>
+              <h3>
+                {item.title} <span>{item.category}</span>
+              </h3>
+              <p>{descricaoTexto(item)}</p>
+              {item.link && (
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  Ver o site de {item.title}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="pf-lista-todos">
+          <a href={asset("/portfolio/")}>Ver todos os projetos em uma página</a>
+        </p>
+      </details>
 
       {current && (
         <PortfolioModal

@@ -1,11 +1,27 @@
 import type { Metadata } from "next";
 import Script from 'next/script'
-import { Inter } from "next/font/google";
+import { Inter, Just_Another_Hand, Oswald } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import WhatsappTracking from "@/components/WhatsappTracking";
 
 const inter = Inter({ subsets: ["latin"] });
+
+/**
+ * Oswald (títulos) e Just Another Hand (subtítulos manuscritos) saem do
+ * mesmo domínio do site, em vez dos @import do Google Fonts que ficavam no
+ * começo do globals.css (3 pedidos em cadeia antes de qualquer texto
+ * aparecer). Os estilos usam as variáveis abaixo: o nome da família que o
+ * next/font gera tem um sufixo, então 'Oswald' escrito à mão não acharia a
+ * fonte. Tailwind: font-oswald e font-pacifico (tailwind.config.ts).
+ */
+const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
+const justAnotherHand = Just_Another_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hand",
+  display: "swap",
+});
 
 const SITE_URL = "https://puraweb.com.br";
 const TITLE = "Sites Profissionais e Landing Pages | Pura Web Agência Digital";
@@ -118,16 +134,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${oswald.variable} ${justAnotherHand.variable}`}>
       <head>
-        {/* Font Awesome */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
         {/* Dado estruturado */}
         <script
           type="application/ld+json"

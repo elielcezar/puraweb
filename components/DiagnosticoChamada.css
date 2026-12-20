@@ -47,7 +47,7 @@
 
 .pw-dc-titulo {
   margin: 0;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(42px, 5vw, 76px);

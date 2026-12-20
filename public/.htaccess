@@ -13,18 +13,51 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://puraweb.com.br%{REQUEST_URI} [L,R=301]
 
-  # O build gera diagnostico.html e também uma pasta diagnostico/ (arquivos
-  # internos do Next). O servidor manda /diagnostico para /diagnostico/ (é
-  # pasta) antes de ler estas regras; esta regra faz /diagnostico/ abrir a
-  # página em vez de responder 403. O endereço oficial é /diagnostico/.
-  RewriteRule ^diagnostico/?$ diagnostico.html [L]
-
   # A página de loja ficou em /loja-virtual/ só em 18/12/2026; o endereço
   # antigo (e os arquivos que o FTP deixou no servidor) leva para o novo.
-  # O 301 mantém o ?gclid= e o resto da query string.
+  # O 301 mantém o ?gclid= e o resto da query string. Fica antes das regras
+  # de página abaixo para o loja-virtual.html antigo não ser servido.
   RewriteRule ^loja-virtual(\.html|/.*)?$ https://puraweb.com.br/loja-online/ [L,R=301]
+
+  # O build gera pagina.html e também uma pasta pagina/ (arquivos internos do
+  # Next). O servidor manda /pagina para /pagina/ (é pasta) antes de ler estas
+  # regras; elas fazem /pagina/ abrir a página em vez de responder 403.
+  # O endereço oficial de cada página termina em barra.
+  RewriteRule ^diagnostico/?$ diagnostico.html [L]
   RewriteRule ^loja-online/?$ loja-online.html [L]
+
+  # Todas as outras páginas (criacao-de-sites, landing-page, precos, portfolio,
+  # sobre, blog, blog/<artigo>, privacidade...): se existe <caminho>.html, é ele
+  # que abre. Página nova não precisa de regra nova.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 # Endereço inexistente mostra a página 404 do site, não a da hospedagem
 ErrorDocument 404 /404.html
+
+# Cache no navegador. Antes nenhum arquivo mandava prazo, e quem voltava ao
+# site (ou clicava em dois anúncios) baixava tudo de novo.
+# Os arquivos de _next/static têm um código no nome (mudam de nome quando mudam
+# de conteúdo), então 1 ano é seguro para CSS, JS e fontes. As imagens têm o
+# mesmo nome para sempre: ao trocar uma arte, troque também o nome do arquivo
+# (como se faz com o og-v2.jpg), ou ela só aparece depois de 1 mês para quem
+# já visitou. O HTML fica de fora, para sempre revalidar.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+
+# Compactação de texto (o HTML já chegava compactado; CSS, JS e SVG nem sempre)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

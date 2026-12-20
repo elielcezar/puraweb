@@ -72,7 +72,7 @@
 }
 
 .lv-subtitulo {
-  font-family: 'Just Another Hand', cursive;
+  font-family: var(--font-hand), 'Just Another Hand', cursive;
   font-weight: 400;
   font-size: 64px;
   line-height: 1;
@@ -90,7 +90,7 @@
 }
 
 .lv-titulo-main {
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(54px, 7vw, 96px);
@@ -263,7 +263,7 @@
 .lv-preco-topo strong {
   margin-left: 4px;
   white-space: nowrap;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
@@ -428,7 +428,7 @@
 
 .lv-cartao-titulo {
   margin: 0 0 10px;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 600;
   font-size: 26px;
   line-height: 1.1;
@@ -473,7 +473,7 @@
 .lv-passo-numero {
   display: block;
   margin-bottom: 12px;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 56px;
   line-height: 1;
@@ -482,7 +482,7 @@
 
 .lv-passo-titulo {
   margin: 0 0 10px;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 600;
   font-size: 24px;
   line-height: 1.15;
@@ -549,7 +549,7 @@
 
 .lv-loja-nome {
   margin: 0;
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 34px;
   line-height: 1.05;

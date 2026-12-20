@@ -43,7 +43,7 @@ export function whatsappMessage(lead, report, { signature, reportUrl }) {
   return lines.join("\n\n");
 }
 
-function speedLine(label, speed) {
+export function speedLine(label, speed) {
   if (!speed) return `${label}: não medido`;
   return `${label}: nota ${speed.score} de 100 (${speed.verdict})${speed.lcpMs ? `, conteúdo em ${secs(speed.lcpMs)} s` : ""}`;
 }

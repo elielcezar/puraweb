@@ -20,6 +20,7 @@ import { checkExtras, fetchMainPage } from "./lib/site-check.js";
 import { runPageSpeed } from "./lib/pagespeed.js";
 import { buildReport, publicReport } from "./lib/report.js";
 import { createNotifier } from "./lib/notify.js";
+import { createWebhook } from "./lib/webhook.js";
 import { createStore } from "./lib/store.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,11 @@ const config = {
   },
   notifyTo: env.AVISO_PARA || "contato@puraweb.com.br",
   signature: env.ASSINATURA || "o Eliel, da Pura Web",
+  // Aviso para o n8n, que repassa ao Telegram. Só liga com os dois preenchidos
+  webhook: {
+    url: env.N8N_WEBHOOK_URL || "",
+    secret: env.N8N_WEBHOOK_SECRET || "",
+  },
 };
 
 // O mesmo texto do aceite no formulário: fica registrado com cada contato
@@ -205,6 +211,21 @@ async function notifyLead(lead, report) {
   }
 }
 
+/** Aviso para o n8n (Telegram). Falhar aqui não atrapalha o e-mail nem o cliente */
+async function notifyWebhook(lead, report) {
+  if (!report || !webhook) return;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      await webhook.sendLead(lead, report);
+      log(`aviso enviado ao n8n: ${report.id}`);
+      return;
+    } catch (err) {
+      log(`falha no aviso ao n8n do diagnóstico ${report.id} (tentativa ${attempt}): ${err.message}`);
+      if (attempt === 1) await sleep(10_000);
+    }
+  }
+}
+
 /* ---------------------------------------------------------------- HTTP -- */
 
 function send(res, status, body) {
@@ -333,7 +354,10 @@ async function handleCreate(req, res, ip) {
     consentimento: { texto: CONSENT_TEXT, em: createdAt },
   };
   await store.addLead(leadRecord);
-  job.then((report) => notifyLead(leadRecord, report)).catch((err) => log("erro no aviso:", err));
+  // O e-mail e o n8n rodam juntos: se um demora ou falha, o outro não espera
+  job
+    .then((report) => Promise.all([notifyLead(leadRecord, report), notifyWebhook(leadRecord, report)]))
+    .catch((err) => log("erro no aviso:", err));
 
   log(`novo diagnóstico ${id}: ${target.hostname}${recent?.id === id ? " (análise reaproveitada)" : ""}`);
   return send(res, 202, { id });
@@ -391,11 +415,17 @@ const notifier = createNotifier({
   signature: config.signature,
   siteUrl: config.siteUrl,
 });
+const webhook = createWebhook({
+  ...config.webhook,
+  signature: config.signature,
+  siteUrl: config.siteUrl,
+});
 
 server.listen(config.port, config.host, () => {
   log(`diagnóstico no ar em http://${config.host}:${config.port}`);
   log(`PageSpeed: ${config.psiKey ? "com chave" : "SEM CHAVE (cota pública, falha com frequência)"}`);
   log(`aviso por e-mail: ${notifier ? `ligado (${config.smtp.user} -> ${config.notifyTo})` : "DESLIGADO (falta SMTP_USER/SMTP_PASS no .env)"}`);
+  log(`aviso por Telegram (n8n): ${webhook ? "ligado" : "DESLIGADO (falta N8N_WEBHOOK_URL/N8N_WEBHOOK_SECRET no .env)"}`);
 });
 
 notifier?.verify().then(

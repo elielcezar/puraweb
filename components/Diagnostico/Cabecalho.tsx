@@ -21,7 +21,7 @@ export default function Cabecalho() {
         href={WHATSAPP_URL}
         tamanho={18}
         data-wa-local="diagnostico-cabecalho"
-        className="pw-wa-compacto flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-deepgray focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
+        className="pw-wa-compacto max-md:[&_.pw-wa-seta]:hidden max-[340px]:gap-1.5 max-[340px]:px-3 max-[340px]:text-sm whitespace-nowrap flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-deepgray focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
       >
         Orçamento Rápido
       </BotaoWa>

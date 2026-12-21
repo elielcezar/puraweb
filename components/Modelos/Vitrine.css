@@ -1,0 +1,359 @@
+/*
+ * Vitrine de modelos (/modelos/). Usa os tokens --lv-* da página (ver
+ * LojaVirtual.css): a vitrine fica dentro de .lv.
+ *
+ * O card mostra o topo do print da página inteira (o WebP é a página toda) e,
+ * no hover, a imagem sobe até o fim. A distância vem de 100cqh (altura da
+ * "tela") menos a altura da imagem; o tempo vem de --mv-dur, calculado por
+ * modelo no componente.
+ */
+
+.mv {
+  --mv-tela: 300 / 515;
+}
+
+/* ---------------------------------------------------------- filtros -- */
+
+.mv-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mv-filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid rgb(13 19 31 / 0.14);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lv-noite);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.mv-filtro:hover {
+  border-color: var(--lv-noite);
+}
+
+.mv-filtro:focus-visible,
+.mv-mais:focus-visible {
+  outline: 2px solid var(--lv-noite);
+  outline-offset: 3px;
+}
+
+.mv-filtro-ativo {
+  border-color: var(--lv-verde);
+  background: var(--lv-verde);
+}
+
+.mv-filtro-n {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lv-aco);
+}
+
+.mv-filtro-ativo .mv-filtro-n {
+  color: var(--lv-noite);
+}
+
+.mv-dica {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--lv-aco);
+}
+
+/* A frase depende de haver mouse ou não */
+.mv-dica-toque {
+  display: none;
+}
+
+@media (hover: none) {
+  .mv-dica-mouse {
+    display: none;
+  }
+
+  .mv-dica-toque {
+    display: inline;
+  }
+}
+
+/* No celular os filtros viram uma faixa que rola de lado, em vez de ocupar a tela */
+@media (max-width: 599px) {
+  .mv-filtros {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 -24px;
+    padding: 0 24px 8px;
+    scrollbar-width: none;
+  }
+
+  .mv-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mv-filtro {
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------ grade -- */
+
+.mv-grade {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px 28px;
+}
+
+@media (min-width: 600px) {
+  .mv-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .mv-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .mv-grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.mv-card {
+  min-width: 0;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .mv-card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* A "tela": moldura de proporção fixa, que serve de referência (100cqh) para a rolagem */
+.mv-tela {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--mv-tela);
+  container-type: size;
+  border-radius: var(--lv-raio);
+  background: #e6ebef;
+  box-shadow: 0 4px 32px 2px rgb(13 19 31 / 0.12);
+}
+
+.mv-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(0);
+  /* volta ao topo depressa quando o mouse sai */
+  transition: transform 0.7s ease;
+}
+
+/* Print de uma tela só: preenche o card, sem rolagem */
+.mv-img.mv-curto {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mv-tela:hover .mv-img:not(.mv-curto),
+  .mv-tela:has(.mv-abrir:focus-visible) .mv-img:not(.mv-curto) {
+    transform: translateY(calc(100cqh - 100%));
+    transition: transform var(--mv-dur, 6s) ease-in-out;
+    will-change: transform;
+  }
+}
+
+/* O botão cobre o card inteiro: é ele que recebe o foco e o clique */
+.mv-abrir {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mv-abrir:focus-visible {
+  outline: 3px solid var(--lv-verde);
+  outline-offset: -3px;
+}
+
+.mv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--lv-noite);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgb(13 19 31 / 0.35);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.mv-tela:hover .mv-chip,
+.mv-abrir:focus-visible .mv-chip {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sem mouse não existe hover: o chip fica sempre à vista */
+@media (hover: none) {
+  .mv-chip {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mv-info {
+  padding: 16px 4px 0;
+}
+
+.mv-nome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--lv-noite);
+}
+
+.mv-meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--lv-aco);
+}
+
+.mv-contagem {
+  margin: 48px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--lv-aco);
+}
+
+.mv-mais-bloco {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.mv-mais {
+  min-height: 56px;
+  padding: 0 32px;
+  border: 1.5px solid var(--lv-noite);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lv-noite);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.mv-mais:hover {
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------- janela -- */
+
+/* Só o print, rolando, e o botão fixo na base. Sem cabeçalho, sem moldura. */
+.mv-janela {
+  width: min(800px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--lv-noite);
+}
+
+.mv-janela::backdrop {
+  background: rgb(13 19 31 / 0.78);
+}
+
+.mv-janela-caixa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
+}
+
+/* A página inteira, rolando dentro da janela. O respiro no fim deixa o
+   rodapé do print passar por baixo do botão. */
+.mv-janela-rolagem {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 92px;
+  background: var(--lv-noite);
+}
+
+.mv-janela-rolagem:focus-visible {
+  outline: 2px solid var(--lv-verde);
+  outline-offset: -2px;
+}
+
+.mv-janela-rolagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Botão escuro, texto branco, centralizado na base da tela */
+a.pw-wa.mv-janela-cta {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, calc(100% - 32px));
+  background: var(--lv-noite);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.18), 0 10px 28px rgb(0 0 0 / 0.35);
+  --pw-wa-pulso: hsl(var(--neongreen) / 0.7);
+}
+
+a.pw-wa.mv-janela-cta:hover {
+  background: var(--lv-noite);
+  color: #fff;
+}
+
+a.pw-wa.mv-janela-cta:focus-visible {
+  outline: 2px solid var(--lv-verde);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-card,
+  .mv-img,
+  .mv-chip {
+    transition: none;
+  }
+}

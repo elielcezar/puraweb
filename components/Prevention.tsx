@@ -1,6 +1,5 @@
 'use client';
-import BotaoWa from "@/components/BotaoWa";
-import { WHATSAPP_URL, asset } from "@/lib/contact";
+import { asset } from "@/lib/contact";
 import { LayoutGrid } from "lucide-react";
 import { motion } from "framer-motion";
 import TracoCurvo from "@/components/TracoCurvo";
@@ -29,19 +28,15 @@ const Prevention = () => {
               </p>
           </div>    
 
-           {/* CTA WhatsApp */}
+           {/* CTA: vitrine de modelos */}
             <div className="flex justify-center gap-8 w-full max-w-[700px] mx-auto portrait:flex-col portrait:px-4">
               <a
                 href={asset("/modelos/")}
-                className="bg-transparent text-deepgray border-2 border-deepgray rounded-full py-4 px-7 portrait:px-5 portrait:w-full portrait:text-base btn-wpp hover:bg-deepgray hover:text-white hover:border-deepgray shadow-xl transition-all duration-300"
+                className="bg-transparent text-deepgray border-2 border-deepgray rounded-full py-4 px-7 portrait:px-5 portrait:text-base btn-wpp hover:bg-deepgray hover:text-white hover:border-deepgray shadow-xl transition-all duration-300"
               >
                 <LayoutGrid size={22} aria-hidden="true" />
                 <span>Ver todos os modelos</span>
               </a>
-
-              <BotaoWa href={WHATSAPP_URL} className="bg-transparent text-neongreen border-2 border-neongreen rounded-full py-4 px-7 portrait:px-5 portrait:w-full portrait:text-base btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
-                Solicite uma simulação GRÁTIS!
-              </BotaoWa>
             </div>      
         
             <div className="portrait:flex portrait:justify-center">

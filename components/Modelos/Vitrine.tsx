@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Maximize2 } from "lucide-react";
+import { Maximize2, X } from "lucide-react";
 import BotaoWa from "@/components/BotaoWa";
 import { asset, whatsappLink } from "@/lib/contact";
 import { CATEGORIAS, MODELOS, type CategoriaId, type Modelo } from "@/lib/modelos";
@@ -133,6 +133,9 @@ function Janela({ modelo, onFechar }: { modelo: Modelo; onFechar: () => void }) 
             decoding="async"
           />
         </div>
+        <button type="button" className="mv-janela-fechar" onClick={() => ref.current?.close()} aria-label="Fechar">
+          <X size={24} strokeWidth={3} aria-hidden="true" />
+        </button>
         <BotaoWa
           href={whatsappLink(mensagem)}
           data-wa-local="vitrine-modelo"

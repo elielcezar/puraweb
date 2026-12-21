@@ -33,7 +33,7 @@ export default function ModelosPage() {
             Escolha o modelo <span className="lv-destaque">do seu site</span>
           </>
         }
-        abertura={`${MODELOS.length} modelos para vários tipos de negócio. Passe o mouse para ver a página inteira, escolha o que mais combina com a sua empresa e a gente cuida do resto: marca, cores, textos e imagens.`}
+        abertura={`${MODELOS.length} modelos para vários tipos de negócio. Clique para ver a página inteira, escolha o que mais combina com a sua empresa e a gente cuida do resto: marca, cores, textos e imagens.`}
       >
         <div className="pg-acoes">
           <BotaoWhatsapp mensagem={MENSAGEM}>Quero uma simulação grátis</BotaoWhatsapp>

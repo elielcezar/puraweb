@@ -1,8 +1,6 @@
 'use client';
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import BotaoWa from "@/components/BotaoWa";
-import { WHATSAPP_URL } from "@/lib/contact";
 import TracoCurvo from "@/components/TracoCurvo";
 
 import { motion } from "framer-motion";
@@ -86,16 +84,6 @@ const FAQ = () => {
               Reunimos as principais dúvidas dos nossos clientes sobre criação de sites.
               Se você não encontrar a resposta que procura, entre em contato conosco pelo WhatsApp, será um prazer lhe atender.
             </p>
-
-            {/* CTA WhatsApp */}
-            <div className="mt-8">
-              <BotaoWa
-                href={WHATSAPP_URL}
-                className="btn-wpp inline-flex rounded-full px-7 portrait:px-5 portrait:text-base bg-neongreen border-neongreen portrait:w-full shadow-xl"
-              >
-                Quero fazer um teste GRÁTIS!
-              </BotaoWa>
-            </div>
           </motion.div>
 
           {/* Coluna Direita - Perguntas e respostas */}

@@ -327,6 +327,38 @@
   height: auto;
 }
 
+/* Fechar: círculo verde neon com X branco, no canto superior direito.
+   Fica afastado da borda para não cair em cima da barra de rolagem. */
+.mv-janela-fechar {
+  position: absolute;
+  top: 16px;
+  right: 28px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lv-verde);
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(13 19 31 / 0.35);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.mv-janela-fechar:hover {
+  background: var(--lv-noite);
+  transform: scale(1.06);
+}
+
+.mv-janela-fechar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--lv-noite);
+}
+
 /* Botão escuro, texto branco, centralizado na base da tela */
 a.pw-wa.mv-janela-cta {
   position: absolute;
@@ -350,7 +382,15 @@ a.pw-wa.mv-janela-cta:focus-visible {
   outline-offset: 3px;
 }
 
+@media (max-width: 599px) {
+  .mv-janela-fechar {
+    top: 12px;
+    right: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mv-janela-fechar,
   .mv-card,
   .mv-img,
   .mv-chip {

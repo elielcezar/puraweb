@@ -108,6 +108,16 @@
   .pw-hero-lead {
     font-size: 18px;
   }
+
+  /* No mobile o botão de orçamento do hero some; fica só "Ver projetos" */
+  .pw-hero-orcamento {
+    display: none;
+  }
+}
+
+/* Fundo escuro: o anel do pulso precisa de mais cor para aparecer */
+a.pw-wa.pw-hero-orcamento {
+  --pw-wa-pulso: hsl(var(--neongreen) / 0.8);
 }
 
 .pw-hero-actions {
@@ -226,7 +236,7 @@
 }
 
 .pw-hero-stats {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 20px 40px;
   padding-top: 16px;
@@ -282,6 +292,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 30px;
 }
 
 .pw-hero-selos {

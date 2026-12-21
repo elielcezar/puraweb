@@ -1,5 +1,5 @@
-import { Send } from "lucide-react";
 import { WHATSAPP_URL, asset } from "@/lib/contact";
+import BotaoWa from "@/components/BotaoWa";
 
 /**
  * Cabeçalho da página do diagnóstico: a mesma pílula do cabeçalho da home,
@@ -17,15 +17,14 @@ export default function Cabecalho() {
           className="mt-[-16px] h-[47px] w-[100px] md:h-[57px] md:w-[121px]"
         />
       </a>
-      <a
+      <BotaoWa
         href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        tamanho={18}
         data-wa-local="diagnostico-cabecalho"
-        className="flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-deepgray focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
+        className="pw-wa-compacto flex items-center gap-2 rounded-full bg-neongreen px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-deepgray focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neongreen"
       >
-        Orçamento Rápido <Send className="h-5 w-5 portrait:hidden" aria-hidden />
-      </a>
+        Orçamento Rápido
+      </BotaoWa>
     </header>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, Search } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { WHATSAPP_URL, asset } from "@/lib/contact";
 import HeroStats from "./HeroStats";
 import "./Hero.css";
@@ -36,10 +36,9 @@ export default function Hero() {
             </p>
 
             <div className="pw-hero-actions">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pw-btn pw-btn-primary">
-                <FaWhatsapp size={22} aria-hidden />
+              <BotaoWa href={WHATSAPP_URL} className="pw-btn pw-btn-primary pw-hero-orcamento">
                 Orçamento pelo WhatsApp
-              </a>
+              </BotaoWa>
               <a href="#portfolio" className="pw-btn pw-btn-outline">
                 Ver projetos
                 <ArrowDown size={18} aria-hidden />

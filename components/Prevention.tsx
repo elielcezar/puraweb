@@ -1,5 +1,5 @@
 'use client';
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { WHATSAPP_URL } from "@/lib/contact";
 import { motion } from "framer-motion";
 import TracoCurvo from "@/components/TracoCurvo";
@@ -35,10 +35,9 @@ const Prevention = () => {
                 <span>Ver todos os modelos</span>
               </a>*/}
 
-              <a  href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-transparent text-neongreen border-2 border-neongreen py-4 px-4 btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
-                <FaWhatsapp className="text-2xl" aria-hidden />
-                <span>Solicite uma simulação GRÁTIS!</span>
-              </a>
+              <BotaoWa href={WHATSAPP_URL} className="bg-transparent text-neongreen border-2 border-neongreen rounded-full py-4 px-7 portrait:px-5 portrait:text-base btn-wpp hover:bg-neongreen hover:text-white hover:border-neongreen shadow-xl transition-all duration-300">
+                Solicite uma simulação GRÁTIS!
+              </BotaoWa>
             </div>      
         
             <div className="portrait:flex portrait:justify-center">

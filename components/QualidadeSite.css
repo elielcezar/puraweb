@@ -124,7 +124,10 @@
 
 /* o h3 herda a fonte e a cor do site: aqui é redefinido */
 .pw-ql-card-titulo {
+  max-width: 300px;
   margin: 0;
+  padding-left: 10px;
+  border-left: 4px solid hsl(var(--neongreen));
   font-family: var(--font-oswald), 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 26px;

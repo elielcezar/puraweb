@@ -11,7 +11,7 @@ import {
   Smartphone,
   Truck,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { asset, whatsappLink } from "@/lib/contact";
 import Header from "@/components/Header";
 import HeroStats from "@/components/HeroStats";
@@ -39,15 +39,9 @@ const CTA_TEXTO = "Quero a simulação da minha loja";
 
 function BotaoWhatsapp({ className = "" }: { className?: string }) {
   return (
-    <a
-      href={WHATSAPP_LOJA}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`lv-btn lv-btn-primary ${className}`}
-    >
-      <FaWhatsapp size={22} aria-hidden />
+    <BotaoWa href={WHATSAPP_LOJA} className={`lv-btn lv-btn-primary ${className}`}>
       {CTA_TEXTO}
-    </a>
+    </BotaoWa>
   );
 }
 

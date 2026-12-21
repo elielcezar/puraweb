@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { WHATSAPP_URL } from "@/lib/contact";
 import TracoCurvo from "@/components/TracoCurvo";
 
@@ -89,15 +89,12 @@ const FAQ = () => {
 
             {/* CTA WhatsApp */}
             <div className="mt-8">
-              <a
+              <BotaoWa
                 href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-wpp inline-flex bg-neongreen border-neongreen portrait:w-full shadow-xl"
+                className="btn-wpp inline-flex rounded-full px-7 portrait:px-5 portrait:text-base bg-neongreen border-neongreen portrait:w-full shadow-xl"
               >
-                <FaWhatsapp className="text-2xl" aria-hidden />
-                <span>Quero fazer um teste GRÁTIS!</span>
-              </a>
+                Quero fazer um teste GRÁTIS!
+              </BotaoWa>
             </div>
           </motion.div>
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { asset, whatsappLink } from "@/lib/contact";
 import { jsonLdTexto } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -75,15 +75,9 @@ export function BotaoWhatsapp({
   className?: string;
 }) {
   return (
-    <a
-      href={whatsappLink(mensagem)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`lv-btn lv-btn-primary ${className}`}
-    >
-      <FaWhatsapp size={22} aria-hidden />
+    <BotaoWa href={whatsappLink(mensagem)} className={`lv-btn lv-btn-primary ${className}`}>
       {children}
-    </a>
+    </BotaoWa>
   );
 }
 

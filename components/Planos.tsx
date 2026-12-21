@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { whatsappLink } from "@/lib/contact";
 import "./Planos.css";
 
@@ -144,16 +144,9 @@ function CardPlano({ plano, termo }: { plano: Plano; termo: Termo }) {
         ))}
       </ul>
 
-      <a
-        href={whatsappLink(mensagem)}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-wa-local={`plano-${slug}`}
-        className="pw-pl-botao"
-      >
-        <FaWhatsapp size={22} aria-hidden />
+      <BotaoWa href={whatsappLink(mensagem)} data-wa-local={`plano-${slug}`} className="pw-pl-botao">
         Quero este {termo}
-      </a>
+      </BotaoWa>
     </article>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { FaWhatsapp } from "react-icons/fa";
+import BotaoWa from "@/components/BotaoWa";
 import { CircleCheck, CircleX, Gauge, Link2, Monitor, RotateCcw, Smartphone, TriangleAlert, type LucideIcon } from "lucide-react";
 import { segundos, type Nivel, type Relatorio as RelatorioDados, type Velocidade } from "@/lib/diagnostico";
 import { whatsappLink } from "@/lib/contact";
@@ -86,10 +86,9 @@ export default function Relatorio({ relatorio, onNovo }: { relatorio: RelatorioD
             )}
 
             <div className="dg-acoes" data-wa-local="diagnostico-relatorio-topo">
-              <a href={linkWhatsapp} target="_blank" rel="noopener noreferrer" className="pw-btn pw-btn-primary">
-                <FaWhatsapp size={22} aria-hidden />
+              <BotaoWa href={linkWhatsapp} className="pw-btn pw-btn-primary">
                 {temPendencias ? "Quero ajuda para resolver" : "Falar com a Pura Web"}
-              </a>
+              </BotaoWa>
             </div>
           </div>
 
@@ -195,15 +194,9 @@ export default function Relatorio({ relatorio, onNovo }: { relatorio: RelatorioD
             </p>
           </div>
           <div className="dg-cta-acoes">
-            <a
-              href={linkWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pw-btn dg-btn-escuro"
-              data-wa-local="diagnostico-relatorio"
-            >
-              <FaWhatsapp size={22} aria-hidden /> Falar no WhatsApp
-            </a>
+            <BotaoWa href={linkWhatsapp} className="pw-btn dg-btn-escuro" data-wa-local="diagnostico-relatorio">
+              Falar no WhatsApp
+            </BotaoWa>
             <BotaoCopiar link={link} />
             <button type="button" className="dg-btn-texto" onClick={onNovo}>
               <RotateCcw size={18} aria-hidden /> Fazer outro diagnóstico

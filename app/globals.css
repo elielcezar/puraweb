@@ -208,6 +208,13 @@ All colors MUST be HSL.
   animation: infinite-scroll 60s linear infinite;
 }
 
+/* Mobile: faixa de marcas 50% mais rápida (60s / 1,5 = 40s) */
+@media (max-width: 767px) {
+  .animate-infinite-scroll {
+    animation-duration: 40s;
+  }
+}
+
 /* Header mobile drawer: slide in from left */
 @keyframes drawer-slide-in {
   from {
@@ -310,4 +317,75 @@ All colors MUST be HSL.
   background: hsl(var(--neongreen));
   border-color: hsl(var(--neongreen));
   color: #0b0f19;
+}
+
+/* ---------- Botões de WhatsApp (componente BotaoWa) ----------
+   Ícone do WhatsApp numa ponta, seta na outra, texto no meio, e um pulso
+   (anel que se expande e some) enquanto o mouse está em cima. As cores, o
+   fundo e o tamanho continuam sendo os de cada botão. */
+:where(a.pw-wa) {
+  min-height: 56px;
+  padding-inline: 28px;
+  border-radius: 999px;
+}
+
+a.pw-wa {
+  position: relative;
+  justify-content: space-between;
+  gap: 12px;
+  --pw-wa-pulso: hsl(var(--neongreen) / 0.55);
+  --pw-wa-raio: 16px;
+}
+
+.pw-wa-icone,
+.pw-wa-seta {
+  flex: none;
+}
+
+.pw-wa-texto {
+  min-width: 0;
+  text-align: center;
+}
+
+a.pw-wa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+a.pw-wa:hover::after {
+  animation: pw-wa-pulso 1.3s ease-out infinite;
+}
+
+@keyframes pw-wa-pulso {
+  from {
+    box-shadow: 0 0 0 0 var(--pw-wa-pulso);
+  }
+  to {
+    box-shadow: 0 0 0 var(--pw-wa-raio) transparent;
+  }
+}
+
+/* Quem prefere menos movimento vê o anel parado */
+@media (prefers-reduced-motion: reduce) {
+  a.pw-wa:hover::after {
+    animation: none;
+    box-shadow: 0 0 0 6px var(--pw-wa-pulso);
+  }
+}
+
+/* Versão pequena (chip do cabeçalho do diagnóstico) */
+a.pw-wa.pw-wa-compacto {
+  min-height: 0;
+  padding: 8px 16px;
+  gap: 8px;
+  --pw-wa-raio: 8px;
+}
+
+/* Botões escuros (sobre o verde): o anel também é escuro */
+a.pw-wa.lv-btn-escuro,
+a.pw-wa.dg-btn-escuro {
+  --pw-wa-pulso: rgb(11 15 25 / 0.4);
 }

@@ -185,6 +185,21 @@ function Bloco({
   );
 }
 
+/** Os cards de "site novo" soltos, sem seção nem título, para usar dentro de outra página */
+export function PlanosSiteNovo() {
+  return (
+    <div className="pw-pl pw-pl-solto">
+      <div className="pw-pl-inner">
+        <div className={`pw-pl-grid pw-pl-grid-${PLANOS_SITE_NOVO.length}`}>
+          {PLANOS_SITE_NOVO.map((plano) => (
+            <CardPlano key={plano.slug} plano={plano} termo="pacote" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Planos() {
   return (
     <>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowDown, Search } from "lucide-react";
 import BotaoWa from "@/components/BotaoWa";
@@ -18,25 +19,53 @@ import "./Hero.css";
  * aparecer sem esperar o JavaScript. Os prints entram em leque só com CSS
  * (Hero.css).
  */
-export default function Hero() {
+const TITULO_PADRAO = (
+  <>
+    A gente cuida do seu <span className="pw-hero-accent">site</span>
+  </>
+);
+
+const TEXTO_PADRAO = (
+  <>
+    Há quase 20 anos ajudando nossos clientes e parceiros a vender mais. Criamos <strong>site, landing page e loja online</strong> para a sua empresa com o mesmo cuidado que já dedicamos a marcas como Assaí, McDonald&apos;s e Subway.
+  </>
+);
+
+type Props = {
+  id?: string;
+  /** Subtítulo manuscrito em verde, acima do título */
+  script?: string;
+  /** Título principal; use <span className="pw-hero-accent"> para o destaque verde */
+  titulo?: ReactNode;
+  texto?: ReactNode;
+  /** Link do botão "Orçamento pelo WhatsApp" (quem usa o hero numa página própria passa a mensagem dela) */
+  whatsappHref?: string;
+};
+
+/** Sem props, é o hero da home. As páginas de serviço trocam só o título e o texto. */
+export default function Hero({
+  id = "topo",
+  script = "Você cuida do seu negócio",
+  titulo = TITULO_PADRAO,
+  texto = TEXTO_PADRAO,
+  whatsappHref = WHATSAPP_URL,
+}: Props) {
   return (
-    <section id="topo" className="pw-hero">
+    <section id={id} className="pw-hero">
       <div className="pw-hero-inner">
         <div className="pw-hero-copy">
           <h1 className="pw-hero-title">
-            <span className="pw-hero-title-script">Você cuida do seu negócio</span>
-            <span className="pw-hero-title-main">
-              A gente cuida do seu <span className="pw-hero-accent">site</span>
-            </span>
+            <span className="pw-hero-title-script">{script}</span>
+            <span className="pw-hero-title-main">{titulo}</span>
           </h1>
 
           <div className="pw-hero-text">
             <p className="pw-hero-lead">
-              Há quase 20 anos ajudando nossos clientes e parceiros a vender mais. Criamos <strong>site, landing page e loja online</strong> para a sua empresa com o mesmo cuidado que já dedicamos a marcas como Assaí, McDonald&apos;s e Subway.
+              {texto}
             </p>
 
             <div className="pw-hero-actions">
-              <BotaoWa href={WHATSAPP_URL} className="pw-btn pw-btn-primary pw-hero-orcamento">
+              <BotaoWa href={whatsappHref} className="pw-btn pw-btn-primary pw-hero-orcamento">
                 Orçamento pelo WhatsApp
               </BotaoWa>
               <a href="#portfolio" className="pw-btn pw-btn-outline">

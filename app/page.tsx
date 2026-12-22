@@ -14,6 +14,7 @@ import DiagnosticoChamada from "@/components/DiagnosticoChamada";
 import Planos from "@/components/Planos";
 import SobMedida from "@/components/SobMedida";
 import QualidadeSite from "@/components/QualidadeSite";
+import ChamadaFinal from "@/components/ChamadaFinal";
 
 export default function Home() {
   return (
@@ -34,6 +35,7 @@ export default function Home() {
         <QualidadeSite />
         <FAQ />
         <BrandsCarousel /> 
+        <ChamadaFinal />
       </main>      
       <Footer />
     </div>

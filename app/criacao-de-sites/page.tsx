@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Globe, LayoutTemplate, Search, Share2, Smartphone, Wrench } from "lucide-react";
-import { asset } from "@/lib/contact";
+import { asset, whatsappLink } from "@/lib/contact";
 import { breadcrumbLd, paginaMetadata, servicoLd } from "@/lib/seo";
 import {
   BotaoLink,
@@ -9,14 +9,17 @@ import {
   Cartoes,
   ChamadaFinal,
   Faq,
-  LinksRelacionados,
   PaginaInterna,
   Passos,
   Secao,
   Titulo,
-  Topo,
 } from "@/components/Paginas/blocos";
-import { GradeProjetos, projetosPorId } from "@/components/Paginas/Projetos";
+import Hero from "@/components/Hero";
+import Credibility from "@/components/Credibility";
+import Prevention from "@/components/Prevention";
+import Portfolio from "@/components/Portfolio/Portfolio";
+import { PlanosSiteNovo } from "@/components/Planos";
+import SobMedida from "@/components/SobMedida";
 
 /**
  * Página de criação de sites (/criacao-de-sites/), destino do grupo "Criação
@@ -167,23 +170,23 @@ const jsonLd = [
 export default function CriacaoDeSitesPage() {
   return (
     <PaginaInterna jsonLd={jsonLd}>
-      <Topo
-        subtitulo="Precisa de um site?"
+      <Hero
+        script="Precisa de um site?"
         titulo={
           <>
-            A gente cria o seu <span className="lv-destaque">site profissional</span>
+            A gente cria o seu <span className="pw-hero-accent">site profissional</span>
           </>
         }
-        abertura="Site rápido, com a sua marca e pronto para o celular. A gente faz tudo: design, textos, imagens, domínio e botão de WhatsApp. Você vê a simulação antes de pagar."
-      >
-        <p className="lv-preco-topo">
-          Sites a partir de <strong>R$ 490,00</strong>
-        </p>
-        <div className="pg-acoes">
-          <BotaoWhatsapp mensagem={MENSAGEM}>Quero a simulação do meu site</BotaoWhatsapp>
-          <BotaoLink href="/precos/">Ver preços e planos</BotaoLink>
-        </div>
-      </Topo>
+        texto={
+          <>
+            Site rápido, com a sua marca e pronto para o celular. A gente faz tudo: design, textos, imagens, domínio e
+            botão de WhatsApp. Você vê a simulação antes de pagar. <strong>Sites a partir de R$ 490,00.</strong>
+          </>
+        }
+        whatsappHref={whatsappLink(MENSAGEM)}
+      />
+
+      <Credibility />
 
       <Secao id="para-quem" fundo="claro">
         <div className="lv-para-quem">
@@ -218,48 +221,27 @@ export default function CriacaoDeSitesPage() {
         </div>
       </Secao>
 
-      <Secao id="projetos" fundo="branco">
-        <Cabeca subtitulo="Sites que criamos">Projetos que falam por nós</Cabeca>
-        <GradeProjetos itens={projetosPorId(["dhlaw", "oceanico", "detail"])} tresColunas />
-        <p className="lv-apoio">
-          Também criamos sites para Assaí, McDonald&apos;s, Subway e Gazeta do Povo.{" "}
-          <a href={asset("/portfolio/")} className="lv-loja-link">
-            Ver todos os projetos
-          </a>
-        </p>
-      </Secao>
+      <Prevention />
+      <Portfolio />
 
-      <Secao id="preco" fundo="verde">
+      <Secao id="preco" fundo="claro">
         <div className="lv-preco">
-          <Titulo subtitulo="Quanto custa?">Sites a partir de R$ 490,00</Titulo>
+          <Titulo subtitulo="Planos e Preços">Quanto Custa?</Titulo>
           <p className="lv-preco-destaque">Pagamento único pela criação, em até 12x sem juros no cartão.</p>
           <p className="lv-preco-texto">
             O valor final depende do tamanho do projeto. Mais páginas e funcionalidades especiais entram no orçamento,
             que você recebe junto com a simulação grátis.
           </p>
-          <div className="pg-preco-acoes">
-            <BotaoWhatsapp mensagem={MENSAGEM} className="lv-btn-escuro">
-              Quero a simulação do meu site
-            </BotaoWhatsapp>
-            <BotaoLink href="/precos/">Ver todos os planos</BotaoLink>
-          </div>
+        </div>
+        <PlanosSiteNovo />
+        <div className="lv-centro">
+          <BotaoLink href="/precos/">Ver todos os planos</BotaoLink>
         </div>
       </Secao>
 
-      <Faq itens={PERGUNTAS} />
+      <SobMedida />
 
-      <Secao id="outros-servicos" fundo="claro">
-        <LinksRelacionados
-          titulo="Veja também"
-          itens={[
-            { texto: "Criação de landing page", href: "/landing-page/" },
-            { texto: "Loja online", href: "/loja-online/" },
-            { texto: "Preços", href: "/precos/" },
-            { texto: "Diagnóstico grátis do seu site", href: "/diagnostico/" },
-            { texto: "Sobre a Pura Web", href: "/sobre/" },
-          ]}
-        />
-      </Secao>
+      <Faq itens={PERGUNTAS} />
 
       <ChamadaFinal
         subtitulo="Bora começar?"

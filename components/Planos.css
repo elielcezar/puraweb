@@ -23,6 +23,12 @@
   background: #f2f5f7;
 }
 
+/* Cards usados dentro de outra seção (PlanosSiteNovo): sem fundo nem respiro próprios */
+.pw-pl-solto {
+  padding: 0;
+  background: none;
+}
+
 /* Bloco 2 (#planos-site-existente): fundo verde, subtítulo branco, cards em
    névoa e botões escuros */
 .pw-pl-verde {

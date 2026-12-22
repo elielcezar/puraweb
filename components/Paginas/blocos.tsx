@@ -224,32 +224,7 @@ export function Faq({
 }
 
 /** Chamada final, escura, com o botão do WhatsApp */
-export function ChamadaFinal({
-  subtitulo,
-  titulo,
-  texto,
-  mensagem,
-  botao,
-}: {
-  subtitulo: string;
-  titulo: string;
-  texto: string;
-  mensagem: string;
-  botao: string;
-}) {
-  return (
-    <section id="contato-final" className="lv-secao lv-escuro lv-final">
-      <div className="lv-container lv-centro">
-        <Titulo subtitulo={subtitulo}>{titulo}</Titulo>
-        <p className="lv-final-texto">{texto}</p>
-        <BotaoWhatsapp mensagem={mensagem}>{botao}</BotaoWhatsapp>
-        <p className="lv-final-contato">
-          <a href="tel:+5541995077950">(41) 99507-7950</a> · Atendimento presencial em Curitiba
-        </p>
-      </div>
-    </section>
-  );
-}
+export { default as ChamadaFinal } from "@/components/ChamadaFinal";
 
 /** Caminho até a página, para quem entrou por uma busca (e para o Google) */
 export function Migalhas({ itens }: { itens: { nome: string; caminho?: string }[] }) {

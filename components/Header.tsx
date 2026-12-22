@@ -80,13 +80,15 @@ const Header = () => {
           {/* Logo */}          
           <div className="flex items-center gap-2 justify-between w-full">                 
             <div className="landscape:w-[20%]">
-              <img 
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`}
-                alt="Pura Web" 
-                width="121" 
-                height="57" 
-                className="mt-[-16px] portrait:w-[100px] portrait:h-[47px] portrait:ml-[-10px]"              
-              />
+              <a href={asset("/")} aria-label="Pura Web, página inicial">
+                <img 
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`}
+                  alt="Pura Web" 
+                  width="121" 
+                  height="57" 
+                  className="mt-[-16px] portrait:w-[100px] portrait:h-[47px] portrait:ml-[-10px]"              
+                />
+              </a>
             </div>
            
             <nav className="flex items-center justify-center gap-8 xl:gap-12 portrait:hidden landscape:w-[60%]">

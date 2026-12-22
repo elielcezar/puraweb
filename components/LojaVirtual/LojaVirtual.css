@@ -26,6 +26,12 @@
   padding: 0 24px;
 }
 
+/* Blocos da home usados nas páginas (modelos, portfólio) entram deslizando de fora da tela:
+   sem isso a página ganha rolagem horizontal. `clip` não cria área de rolagem. */
+.lv > main {
+  overflow-x: clip;
+}
+
 .lv-secao {
   padding: 112px 0;
 }
@@ -613,6 +619,20 @@
 
 .lv-preco .lv-titulo {
   align-items: center;
+}
+
+/* Seção de preços com os cards da home logo abaixo do texto */
+.lv-preco + .pw-pl-solto {
+  margin-top: 56px;
+}
+
+.pw-pl-solto + .lv-centro {
+  margin-top: 40px;
+}
+
+/* Sobre o fundo névoa o subtítulo da seção de preços é verde, como nos planos da home */
+.lv-claro .lv-preco .lv-subtitulo {
+  color: hsl(var(--neongreen));
 }
 
 .lv-preco-destaque {

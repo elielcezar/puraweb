@@ -42,11 +42,9 @@ const Footer = () => {
                     loading="lazy"
                     decoding="async"
                     className="portrait:w-[170px] portrait:h-[75px]"
+                    style={{ marginBottom: 50 }}
                 />
-                
-                <h2 className="text-white mt-6 mb-0 portrait:leading-tight portrait:mb-4">Pronto para conquistar mais clientes?</h2>
 
-                <p className="text-white text-xl mt-[-20px] mb-12 portrait:mb-6 portrait:mt-6">Entre em contato e vamos fazer uma simulação com sua marca totalmente GRÁTIS! 😎</p>
                 
                
                 <div className="flex justify-between portrait:flex-col portrait:items-center portrait:gap-4 text-center w-full text-xl">

@@ -5,7 +5,12 @@
  * dos outros), com entrelinha menor porque aqui ele ocupa várias linhas.
  */
 const Credibility = () => (
-  <section className="bg-neongreen py-20 portrait:py-14" aria-labelledby="credibility-title">
+  <section
+    className="bg-neongreen py-20 portrait:py-14"
+    // mesmo degradê do bloco de planos "já tem um site" (Planos.css, .pw-pl-verde)
+    style={{ backgroundImage: "linear-gradient(to bottom, #17becf 0%, #17cfaa 100%)" }}
+    aria-labelledby="credibility-title"
+  >
     <div className="container mx-auto text-center portrait:px-4">
       <p className="mb-4 text-[19px] font-bold uppercase tracking-[0.08em] text-white portrait:text-[15px]">
         Stanford Web Credibility Research:

@@ -111,7 +111,8 @@ const ofertaLd = (plano: Plano, tipo: string) => ({
   price: numero(plano.por),
   priceCurrency: "BRL",
   itemOffered: { "@type": "Service", name: tipo },
-  ...(plano.sufixo
+  // só o que é cobrado por mês é declarado como mensal ("/diagnóstico" é preço por diagnóstico)
+  ...(plano.sufixo === "/mês"
     ? {
         priceSpecification: {
           "@type": "UnitPriceSpecification",
@@ -142,7 +143,7 @@ const jsonLd = [
         ofertaLd(ESSENCIAL, "Site de página única ou landing page"),
         ofertaLd(PROFISSIONAL, "Site institucional"),
         ofertaLd(ECOMMERCE, "Loja online"),
-        ...PLANOS_SITE_EXISTENTE.map((plano) => ofertaLd(plano, "Cuidado e conserto de site existente")),
+        ...PLANOS_SITE_EXISTENTE.map((plano) => ofertaLd(plano, "Cuidado e diagnóstico de site existente")),
       ],
     },
   },

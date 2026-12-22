@@ -27,6 +27,7 @@
    névoa e botões escuros */
 .pw-pl-verde {
   background-color: hsl(var(--neongreen));
+  background-image: linear-gradient(to bottom, #17becf 0%, #17cfaa 100%);
 }
 
 .pw-pl-verde .pw-pl-script {

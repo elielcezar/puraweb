@@ -92,6 +92,18 @@
   text-wrap: balance;
 }
 
+/* Celular: mesmo tamanho de título e subtítulo da seção de depoimentos
+   (Testimonials.tsx: 2.75rem e 64px) */
+@media (max-width: 767px) {
+  .pw-pl-script {
+    font-size: 44px;
+  }
+
+  .pw-pl-titulo-main {
+    font-size: 64px;
+  }
+}
+
 /* -------------------------------------------------------------- grades -- */
 
 .pw-pl-grid {

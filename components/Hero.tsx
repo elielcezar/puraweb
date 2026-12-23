@@ -40,6 +40,8 @@ type Props = {
   texto?: ReactNode;
   /** Conteúdo da coluna da direita no lugar dos prints e do botão de WhatsApp (ex.: FormularioConversa) */
   lateral?: ReactNode;
+  /** `false` esconde no celular o cartão da pesquisa no Google ("O que ele encontra?") */
+  buscaNoCelular?: boolean;
 };
 
 /** Sem props, é o hero da home. As páginas de serviço trocam só o título e o texto. */
@@ -49,6 +51,7 @@ export default function Hero({
   titulo = TITULO_PADRAO,
   texto = TEXTO_PADRAO,
   lateral,
+  buscaNoCelular = true,
 }: Props) {
   return (
     <section id={id} className="pw-hero">
@@ -125,7 +128,7 @@ export default function Hero({
           </figure>
         )}
 
-        <div className="pw-hero-busca">
+        <div className={buscaNoCelular ? "pw-hero-busca" : "pw-hero-busca pw-hero-busca-sem-celular"}>
           <p className="pw-hero-busca-texto">
             Antes de fechar negócio, o cliente pesquisa pelo nome da sua empresa no Google. Se ele fizer isso hoje,
             <strong className="pw-hero-busca-pergunta">

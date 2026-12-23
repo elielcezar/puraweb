@@ -190,6 +190,7 @@ export default function CriacaoDeSitesPage() {
             local="formulario-topo"
           />
         }
+        buscaNoCelular={false}
       />
 
       <Credibility />

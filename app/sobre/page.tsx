@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { BadgeDollarSign, Eye, Hammer, Mail, Phone, Timer } from "lucide-react";
-import { asset } from "@/lib/contact";
+import { Eye, Hammer, Timer } from "lucide-react";
 import { EMPRESA_ID, SITE_URL, breadcrumbLd, paginaMetadata } from "@/lib/seo";
 import {
   Cabeca,
   Cartoes,
   ChamadaFinal,
-  LinksRelacionados,
   PaginaInterna,
   Secao,
   Topo,
 } from "@/components/Paginas/blocos";
+import BrandsCarousel from "@/components/BrandsCarousel";
 import FormularioConversa from "@/components/FormularioConversa";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
@@ -34,11 +33,6 @@ export const metadata: Metadata = paginaMetadata({ titulo: TITULO, descricao: DE
 const MENSAGEM = "Olá! Vim pela página Sobre da Pura Web e gostaria de conversar.";
 
 const JEITO = [
-  {
-    icon: BadgeDollarSign,
-    titulo: "Preço dito na cara",
-    texto: "Os preços estão publicados no site. Você sabe quanto custa antes de chamar.",
-  },
   {
     icon: Eye,
     titulo: "Você vê antes de pagar",
@@ -113,44 +107,7 @@ export default function SobrePage() {
         <Cartoes itens={JEITO} />
       </Secao>
 
-      <Secao id="clientes" fundo="branco" estreita>
-        <div className="pg-prosa">
-          <h2>Para quem a gente já trabalhou</h2>
-          <p>
-            Criamos sites e sistemas para Assaí, Fort Atacadista, McDonald&apos;s, Subway e Gazeta do Povo, e também para
-            escritórios, lojas e pequenos negócios. Veja o que foi feito em cada projeto no{" "}
-            <a href={asset("/portfolio/")}>portfólio</a>.
-          </p>
-
-          <h2>Onde a gente atende</h2>
-          <p>
-            O atendimento é pelo WhatsApp, para todo o Brasil. Em Curitiba, também dá para conversar pessoalmente.
-          </p>
-          <ul>
-            <li>
-              <Phone size={18} aria-hidden style={{ display: "inline", verticalAlign: "-3px", marginRight: 8 }} />
-              <a href="tel:+5541995077950">(41) 99507-7950</a>
-            </li>
-            <li>
-              <Mail size={18} aria-hidden style={{ display: "inline", verticalAlign: "-3px", marginRight: 8 }} />
-              <a href="mailto:contato@puraweb.com.br">contato@puraweb.com.br</a>
-            </li>
-          </ul>
-          <p>
-            Para saber como tratamos os seus dados, leia a{" "}
-            <a href={asset("/privacidade/")}>Política de Privacidade</a>.
-          </p>
-        </div>
-        <LinksRelacionados
-          titulo="Conheça os serviços"
-          itens={[
-            { texto: "Criação de sites", href: "/criacao-de-sites/" },
-            { texto: "Criação de landing page", href: "/landing-page/" },
-            { texto: "Loja online", href: "/loja-online/" },
-            { texto: "Preços", href: "/precos/" },
-          ]}
-        />
-      </Secao>
+      <BrandsCarousel />
 
       <ChamadaFinal
         subtitulo="Vamos conversar?"

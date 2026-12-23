@@ -361,6 +361,12 @@ a.pw-wa.pw-hero-orcamento {
   }
 }
 
+@media (max-width: 767px) {
+  .pw-hero-busca-sem-celular {
+    display: none;
+  }
+}
+
 /* Parágrafo comum do site: o mesmo tamanho do texto do hero (20px, 18px no
    celular), na cor de texto das seções claras */
 .pw-hero-busca-texto {

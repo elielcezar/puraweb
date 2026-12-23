@@ -25,7 +25,7 @@ const WhyChooseUs = () => {
         >       
             <h2 className="text-deepgray mb-5 leading-tight flex items-center gap-3 tracking-tight text-5xl font-bold portrait:text-3xl">
               Somos a
-              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo2.png`} alt="Pura Web" width={181} height={100} loading="lazy" decoding="async" className="mt-[-3px]"/>
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo2.webp`} alt="Pura Web" width={181} height={100} loading="lazy" decoding="async" className="mt-[-3px]"/>
             </h2>            
             
             <p className="text-[1.15rem] text-deepgray font-normal mb-4 portrait:text-md">             

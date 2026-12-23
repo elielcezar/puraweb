@@ -38,10 +38,10 @@ const Footer = () => {
                     src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo-pura.webp`}
                     alt="Pura Web"
                     width="250"
-                    height="95"
+                    height="119"
                     loading="lazy"
                     decoding="async"
-                    className="portrait:w-[170px] portrait:h-[75px]"
+                    className="portrait:w-[170px] portrait:h-auto"
                     style={{ marginBottom: 50 }}
                 />
 

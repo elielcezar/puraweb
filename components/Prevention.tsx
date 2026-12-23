@@ -77,7 +77,7 @@ const Prevention = () => {
               </motion.div>
             </div>
 
-            <img src="/splash.png" alt="" width={283} height={289} loading="lazy" decoding="async" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
+            <img src="/splash.webp" alt="" width={283} height={289} loading="lazy" decoding="async" className="w-full mx-auto absolute bottom-[-94px] left-[auto] right-[52px] max-w-[220px]" />
         </div>
       </div>
     </section>

@@ -86,7 +86,7 @@ const Header = () => {
                   alt="Pura Web" 
                   width="121" 
                   height="57" 
-                  className="mt-[-16px] portrait:w-[100px] portrait:h-[47px] portrait:ml-[-10px]"              
+                  className="mt-[-16px] portrait:w-[100px] portrait:h-[47px] portrait:max-w-none portrait:ml-[-10px]"              
                 />
               </a>
             </div>

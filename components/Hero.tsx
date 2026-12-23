@@ -31,6 +31,30 @@ const TEXTO_PADRAO = (
   </>
 );
 
+/** Mesmo limite do @media que esconde os prints no celular (Hero.css) */
+const NO_CELULAR = "(max-width: 767px)";
+const COM_PRINTS = "(min-width: 768px)";
+const PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+/**
+ * Print de projeto do topo. No computador é a maior imagem da primeira tela e
+ * baixa logo, com prioridade; no celular, onde os prints não aparecem, o
+ * <picture> aponta para um pixel e nada é baixado.
+ */
+function Print({ arquivo, alt }: { arquivo: string; alt: string }) {
+  const src = asset(`/portfolio/${arquivo}`);
+  return (
+    <>
+      <link rel="preload" as="image" href={src} media={COM_PRINTS} fetchPriority="high" />
+      <picture>
+        <source media={NO_CELULAR} srcSet={PIXEL} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- o next/image não troca a imagem por tamanho de tela */}
+        <img src={src} alt={alt} width={900} height={639} fetchPriority="high" decoding="async" />
+      </picture>
+    </>
+  );
+}
+
 type Props = {
   id?: string;
   /** Subtítulo manuscrito em verde, acima do título */
@@ -104,26 +128,13 @@ export default function Hero({
               <div className="pw-hero-window-bar">
                 <span /><span /><span />
               </div>
-              <Image
-                src={asset("/portfolio/assai-thumb.webp")}
-                alt="Site do Assaí Atacadista"
-                width={900}
-                height={639}
-                priority
-                sizes="(max-width: 1023px) 92vw, 42vw"
-              />
+              <Print arquivo="assai-thumb.webp" alt="Site do Assaí Atacadista" />
             </div>
             <div className="pw-hero-window pw-hero-window-back">
               <div className="pw-hero-window-bar">
                 <span /><span /><span />
               </div>
-              <Image
-                src={asset("/portfolio/fort-thumb.webp")}
-                alt="Site do Fort Atacadista"
-                width={900}
-                height={639}
-                sizes="(max-width: 1023px) 58vw, 26vw"
-              />
+              <Print arquivo="fort-thumb.webp" alt="Site do Fort Atacadista" />
             </div>
           </figure>
         )}

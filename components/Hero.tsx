@@ -38,8 +38,8 @@ type Props = {
   /** Título principal; use <span className="pw-hero-accent"> para o destaque verde */
   titulo?: ReactNode;
   texto?: ReactNode;
-  /** Link do botão "Orçamento pelo WhatsApp" (quem usa o hero numa página própria passa a mensagem dela) */
-  whatsappHref?: string;
+  /** Conteúdo da coluna da direita no lugar dos prints e do botão de WhatsApp (ex.: FormularioConversa) */
+  lateral?: ReactNode;
 };
 
 /** Sem props, é o hero da home. As páginas de serviço trocam só o título e o texto. */
@@ -48,7 +48,7 @@ export default function Hero({
   script = "Você cuida do seu negócio",
   titulo = TITULO_PADRAO,
   texto = TEXTO_PADRAO,
-  whatsappHref = WHATSAPP_URL,
+  lateral,
 }: Props) {
   return (
     <section id={id} className="pw-hero">
@@ -65,9 +65,11 @@ export default function Hero({
             </p>
 
             <div className="pw-hero-actions">
-              <BotaoWa href={whatsappHref} className="pw-btn pw-btn-primary pw-hero-orcamento">
-                Orçamento pelo WhatsApp
-              </BotaoWa>
+              {!lateral && (
+                <BotaoWa href={WHATSAPP_URL} className="pw-btn pw-btn-primary pw-hero-orcamento">
+                  Orçamento pelo WhatsApp
+                </BotaoWa>
+              )}
               <a href="#portfolio" className="pw-btn pw-btn-outline">
                 Ver projetos
                 <ArrowDown size={18} aria-hidden />
@@ -93,33 +95,35 @@ export default function Hero({
           </div>
         </div>
 
-        <figure className="pw-hero-visual" aria-hidden="true">
-          <div className="pw-hero-window">
-            <div className="pw-hero-window-bar">
-              <span /><span /><span />
+        {lateral ?? (
+          <figure className="pw-hero-visual" aria-hidden="true">
+            <div className="pw-hero-window">
+              <div className="pw-hero-window-bar">
+                <span /><span /><span />
+              </div>
+              <Image
+                src={asset("/portfolio/assai-thumb.webp")}
+                alt="Site do Assaí Atacadista"
+                width={900}
+                height={639}
+                priority
+                sizes="(max-width: 1023px) 92vw, 42vw"
+              />
             </div>
-            <Image
-              src={asset("/portfolio/assai-thumb.webp")}
-              alt="Site do Assaí Atacadista"
-              width={900}
-              height={639}
-              priority
-              sizes="(max-width: 1023px) 92vw, 42vw"
-            />
-          </div>
-          <div className="pw-hero-window pw-hero-window-back">
-            <div className="pw-hero-window-bar">
-              <span /><span /><span />
+            <div className="pw-hero-window pw-hero-window-back">
+              <div className="pw-hero-window-bar">
+                <span /><span /><span />
+              </div>
+              <Image
+                src={asset("/portfolio/fort-thumb.webp")}
+                alt="Site do Fort Atacadista"
+                width={900}
+                height={639}
+                sizes="(max-width: 1023px) 58vw, 26vw"
+              />
             </div>
-            <Image
-              src={asset("/portfolio/fort-thumb.webp")}
-              alt="Site do Fort Atacadista"
-              width={900}
-              height={639}
-              sizes="(max-width: 1023px) 58vw, 26vw"
-            />
-          </div>
-        </figure>
+          </figure>
+        )}
 
         <div className="pw-hero-busca">
           <p className="pw-hero-busca-texto">

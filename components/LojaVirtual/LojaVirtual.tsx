@@ -258,25 +258,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 2. Para quem é */}
-        <section id="lv-para-quem" className="lv-secao lv-claro">
-          <div className="lv-container lv-para-quem">
-            <Titulo subtitulo="Para quem já vende">Sua loja, com a sua marca</Titulo>
-            <div className="lv-para-quem-texto">
-              <p>
-                A loja online da Pura Web é para quem já tem produto e clientes e quer vender online sem depender só do
-                Instagram ou do marketplace. No marketplace, o seu produto aparece ao lado do concorrente. Na sua loja, a
-                vitrine é só sua.
-              </p>
-              <p className="lv-nota">
-                Nas plataformas de assinatura, quem monta a loja é você, e a mensalidade da plataforma não para. Aqui a
-                gente monta tudo, e a criação da loja você paga uma vez só.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. O que vem na loja */}
+        {/* 2. O que vem na loja */}
         <section id="lv-entrega" className="lv-secao lv-escuro">
           <div className="lv-container">
             <div className="lv-cabeca">
@@ -296,7 +278,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 4. Como funciona */}
+        {/* 3. Como funciona */}
         <section id="lv-como-funciona" className="lv-secao lv-petroleo">
           <div className="lv-container">
             <div className="lv-cabeca">
@@ -319,7 +301,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 5. Lojas que criamos */}
+        {/* 4. Lojas que criamos */}
         <section id="lv-lojas" className="lv-secao lv-branco">
           <div className="lv-container">
             <div className="lv-cabeca">
@@ -351,7 +333,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 5b. Depoimentos: os mesmos da home, em carrossel de largura total */}
+        {/* 4b. Depoimentos: os mesmos da home, em carrossel de largura total */}
         <section id="lv-depoimentos" className="lv-secao lv-escuro">
           <div className="lv-container">
             <div className="lv-cabeca">
@@ -361,12 +343,8 @@ export default function LojaVirtual() {
           <LojaDepoimentos />
         </section>
 
-        {/* 6. Preço */}
-        <section
-          id="lv-preco"
-          className="lv-secao lv-verde"
-          style={{ ["--lv-padrao" as string]: `url(${asset("/padrao-p.webp")})` }}
-        >
+        {/* 5. Preço */}
+        <section id="lv-preco" className="lv-secao lv-degrade">
           <div className="lv-container lv-preco">
             <Titulo subtitulo="Quanto custa?">Lojas a partir de R$ 1.200,00</Titulo>
             <p className="lv-preco-destaque">Pagamento único pela criação da loja, em 12x sem juros no cartão.</p>
@@ -378,7 +356,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 7. Perguntas frequentes */}
+        {/* 6. Perguntas frequentes */}
         <section id="lv-faq" className="lv-secao lv-claro">
           <div className="lv-container lv-faq">
             <div>
@@ -398,7 +376,7 @@ export default function LojaVirtual() {
           </div>
         </section>
 
-        {/* 8. Chamada final */}
+        {/* 7. Chamada final */}
         <section id="lv-contato" className="lv-secao lv-escuro lv-final">
           <div className="lv-container lv-centro">
             <Titulo subtitulo="Bora começar?">Vamos ver como a sua loja pode ficar?</Titulo>

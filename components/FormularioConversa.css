@@ -1,0 +1,157 @@
+/*
+ * Formulário que monta a mensagem do WhatsApp (FormularioConversa.tsx). Cartão
+ * branco com cores próprias: funciona sobre o Noite e sobre o Verde Pura.
+ */
+
+.fc {
+  --fc-noite: #0d131f;
+  --fc-raio: 12px;
+
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: var(--fc-raio);
+  background: #fff;
+  color: var(--fc-noite);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.fc fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fc legend,
+.fc-campo span {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.fc-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fc-opcoes label {
+  position: relative;
+  cursor: pointer;
+}
+
+.fc-opcoes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fc-opcoes span {
+  display: block;
+  padding: 10px 18px;
+  border: 2px solid #c5ced7;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.fc-opcoes label:hover span {
+  border-color: var(--fc-noite);
+}
+
+.fc-opcoes input:checked + span {
+  border-color: var(--fc-noite);
+  background: var(--fc-noite);
+  color: #fff;
+}
+
+.fc-opcoes input:focus-visible + span,
+.fc-campo input:focus-visible,
+a.fc-botao:focus-visible {
+  outline: 3px solid var(--fc-noite);
+  outline-offset: 3px;
+}
+
+.fc-campo input {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 2px solid #8795a3;
+  border-radius: var(--fc-raio);
+  background: #fff;
+  font-size: 18px;
+  color: var(--fc-noite);
+}
+
+.fc-campo small {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+  color: #4c6e82;
+}
+
+a.fc-botao {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px clamp(18px, 5vw, 28px);
+  border-radius: 999px;
+  background: var(--fc-noite);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+a.fc-botao:hover {
+  background: #162436;
+}
+
+.fc-nota {
+  margin: -14px 0 0;
+  font-size: 16px;
+  color: #2f3a49;
+}
+
+/* No celular as quatro opções cabem em duas linhas */
+@media (max-width: 480px) {
+  .fc-opcoes span {
+    padding: 10px 13px;
+    font-size: 16px;
+  }
+}
+
+/* Celulares estreitos: o texto do botão cabe em uma linha sem a seta */
+@media (max-width: 400px) {
+  a.fc-botao {
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .fc-botao .pw-wa-seta {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  a.fc-botao {
+    padding-inline: 12px;
+    white-space: normal;
+  }
+}
+
+/* Com o formulário no topo da página, o botão flutuante do WhatsApp (rodapé)
+   cobre os campos no celular: some nessas páginas. No computador, continua */
+@media (max-width: 767px) {
+  body:has(:is(.pg-topo, .pw-hero) .fc) .btn-circle {
+    display: none;
+  }
+}

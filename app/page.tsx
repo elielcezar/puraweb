@@ -12,6 +12,7 @@ import Numbers from "@/components/Numbers";
 import FAQ from "@/components/FAQ";
 import DiagnosticoChamada from "@/components/DiagnosticoChamada";
 import Planos from "@/components/Planos";
+import PlanosSiteExistente from "@/components/PlanosSiteExistente";
 import SobMedida from "@/components/SobMedida";
 import QualidadeSite from "@/components/QualidadeSite";
 import ChamadaFinal from "@/components/ChamadaFinal";
@@ -30,7 +31,8 @@ export default function Home() {
         <Numbers />                         
         <Testimonials />
         <DiagnosticoChamada />
-        <Planos />
+        <Planos soSiteNovo />
+        <PlanosSiteExistente />
         <SobMedida />
         <QualidadeSite />
         <FAQ />

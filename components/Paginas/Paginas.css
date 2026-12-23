@@ -27,6 +27,23 @@
   max-width: 720px;
 }
 
+/* Topo com o formulário ao lado: folga para o acento do título não encostar no
+   subtítulo, e título um pouco menor, porque a coluna é mais estreita */
+.pg-topo-duplo .lv-subtitulo {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 1024px) {
+  .pg-topo .pg-topo-duplo {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding-bottom: 88px;
+  }
+
+  .pg-topo-duplo .lv-titulo-main {
+    font-size: clamp(46px, 5vw, 76px);
+  }
+}
+
 .pg-acoes {
   display: flex;
   flex-wrap: wrap;
@@ -260,21 +277,7 @@
   color: var(--lv-texto-escuro);
 }
 
-/* ---------- Grade de projetos (portfólio) ---------- */
-
-@media (min-width: 1024px) {
-  .pg-grade-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.pg-grade-3 .lv-loja-nome {
-  font-size: 28px;
-}
-
-.pg-grade-3 .lv-loja-texto {
-  padding: 24px;
-}
+/* ---------- Grade de projetos ---------- */
 
 .pg-loja-semlink {
   margin-top: auto;

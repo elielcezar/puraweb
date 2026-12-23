@@ -527,8 +527,10 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  /* Mesma proporção das miniaturas (900 x 639): o print aparece inteiro, como na home */
+  aspect-ratio: 900 / 639;
   object-fit: cover;
+  object-position: top;
 }
 
 .lv-loja-texto {
@@ -607,6 +609,21 @@
 
 .lv-verde .lv-subtitulo {
   color: var(--lv-noite);
+}
+
+/* Degradê dos planos da home e da credibilidade */
+.lv-degrade {
+  background-color: hsl(var(--neongreen));
+  background-image: linear-gradient(to bottom, #17becf 0%, #17cfaa 100%);
+  color: var(--lv-noite);
+}
+
+.lv-degrade .lv-subtitulo {
+  color: #fff;
+}
+
+.lv-sub-neon .lv-subtitulo {
+  color: hsl(var(--neongreen));
 }
 
 .lv-preco {

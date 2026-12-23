@@ -9,9 +9,10 @@ import {
   LinksRelacionados,
   PaginaInterna,
   Secao,
-  Titulo,
   Topo,
 } from "@/components/Paginas/blocos";
+import FormularioConversa from "@/components/FormularioConversa";
+import WhyChooseUs from "@/components/WhyChooseUs";
 
 /**
  * Sobre a Pura Web (/sobre/). Só afirma o que já está publicado no site ou no
@@ -73,30 +74,21 @@ export default function SobrePage() {
     <PaginaInterna jsonLd={jsonLd}>
       <Topo
         subtitulo="Quem somos"
+        lateral={
+          <FormularioConversa
+            saudacao="Olá! Vim pela página Sobre da Pura Web."
+            local="formulario-topo"
+          />
+        }
         titulo={
           <>
-            Agência de Curitiba, quase 20 anos de <span className="lv-destaque">sites</span>
+            Há 20 anos ajudando nossos parceiros a <span className="lv-destaque">vender mais</span>
           </>
         }
         abertura="Você cuida do seu negócio. A gente cuida do seu site."
       />
 
-      <Secao id="quem-somos" fundo="claro">
-        <div className="lv-para-quem">
-          <Titulo subtitulo="Em poucas palavras">Sites que ajudam a vender</Titulo>
-          <div className="lv-para-quem-texto">
-            <p>
-              A Pura Web é uma agência de Curitiba que cria sites, landing pages e lojas online para empresas de todos os
-              tamanhos. Há quase 20 anos a gente ajuda clientes e parceiros a vender mais pela internet, e já atendeu mais
-              de 350 clientes.
-            </p>
-            <p>
-              O cuidado é o mesmo para uma empresa pequena e para marcas como Assaí, McDonald&apos;s e Subway. Somos
-              agência parceira do Google e da Meta.
-            </p>
-          </div>
-        </div>
-      </Secao>
+      <WhyChooseUs />
 
       <Secao id="numeros" fundo="escuro">
         <Cabeca subtitulo="Em números">Quase 20 anos de estrada</Cabeca>

@@ -6,12 +6,13 @@ import {
   Cabeca,
   ChamadaFinal,
   Faq,
-  LinksRelacionados,
   PaginaInterna,
   Passos,
   Secao,
   Topo,
 } from "@/components/Paginas/blocos";
+import FormularioConversa from "@/components/FormularioConversa";
+import SobMedida from "@/components/SobMedida";
 import Planos, { PLANOS_SITE_EXISTENTE, PLANOS_SITE_NOVO, type Plano } from "@/components/Planos";
 
 /**
@@ -154,22 +155,24 @@ export default function PrecosPage() {
   return (
     <PaginaInterna jsonLd={jsonLd}>
       <Topo
-        subtitulo="Preço dito na cara"
+        subtitulo="Vamos ao que interessa"
+        lateral={
+          <FormularioConversa
+            saudacao="Olá! Vim pela página de preços da Pura Web."
+            local="formulario-topo"
+          />
+        }
         titulo={
           <>
             Quanto custa o seu <span className="lv-destaque">site</span>?
           </>
         }
         abertura={`Aqui o preço é publicado. Sites e landing pages a partir de R$ ${ESSENCIAL.por}, loja online a partir de R$ ${ECOMMERCE.por}. Pagamento único pela criação, em até 12x sem juros no cartão.`}
-      >
-        <p className="lv-final-contato">Valores de dezembro de 2026.</p>
-        <div className="pg-acoes">
-          <BotaoWhatsapp mensagem={MENSAGEM}>Quero um orçamento grátis</BotaoWhatsapp>
-        </div>
-      </Topo>
+      />
 
-      {/* A mesma tabela da home: um bloco para site novo, outro para quem já tem site */}
+      {/* Um bloco para site novo, outro para quem já tem site */}
       <Planos />
+      <SobMedida />
 
       <Secao id="como-chegamos" fundo="petroleo">
         <Cabeca subtitulo="Como fechamos o valor">Você vê antes de pagar</Cabeca>
@@ -179,46 +182,7 @@ export default function PrecosPage() {
         </div>
       </Secao>
 
-      <Secao id="o-que-muda" fundo="claro" estreita>
-        <div className="pg-prosa">
-          <h2>O que muda o preço</h2>
-          <p>Os valores acima são o ponto de partida. O orçamento final sobe quando o projeto pede mais, por exemplo:</p>
-          <ul>
-            <li>mais páginas e seções do que o plano inclui;</li>
-            <li>funcionalidades especiais, combinadas caso a caso;</li>
-            <li>
-              na loja online: integrações especiais, fotos de catálogo, venda de ingressos para eventos e produtos
-              personalizados.
-            </li>
-          </ul>
-          <p>Nada disso é surpresa: entra no orçamento por escrito, antes de você fechar.</p>
-
-          <h2>O que fica por sua conta</h2>
-          <ul>
-            <li>
-              <strong>Hospedagem e domínio.</strong> A gente configura os dois para o seu site entrar no ar.
-            </li>
-            <li>
-              <strong>Taxas do meio de pagamento</strong>, em cada venda, no caso da loja online.
-            </li>
-          </ul>
-        </div>
-      </Secao>
-
       <Faq itens={PERGUNTAS} titulo="Dúvidas sobre preço" />
-
-      <Secao id="outros-servicos" fundo="claro">
-        <LinksRelacionados
-          titulo="Veja também"
-          itens={[
-            { texto: "Criação de sites", href: "/criacao-de-sites/" },
-            { texto: "Criação de landing page", href: "/landing-page/" },
-            { texto: "Loja online", href: "/loja-online/" },
-            { texto: "Portfólio", href: "/portfolio/" },
-            { texto: "Diagnóstico grátis do seu site", href: "/diagnostico/" },
-          ]}
-        />
-      </Secao>
 
       <ChamadaFinal
         subtitulo="Bora começar?"

@@ -98,6 +98,7 @@ export function Topo({
   children,
   antes,
   menor = false,
+  lateral,
 }: {
   subtitulo: string;
   titulo: ReactNode;
@@ -106,40 +107,56 @@ export function Topo({
   /** Acima do título (migalhas) */
   antes?: ReactNode;
   menor?: boolean;
+  /** Coluna da direita (no celular, embaixo do texto), como o FormularioConversa */
+  lateral?: ReactNode;
 }) {
+  const conteudo = (
+    <>
+      {antes}
+      <Titulo as="h1" subtitulo={subtitulo} menor={menor}>
+        {titulo}
+      </Titulo>
+      {abertura && <p className="lv-abertura">{abertura}</p>}
+      {children}
+    </>
+  );
+
   return (
     <section id="topo" className="lv-topo pg-topo">
-      <div className="pg-topo-inner">
-        {antes}
-        <Titulo as="h1" subtitulo={subtitulo} menor={menor}>
-          {titulo}
-        </Titulo>
-        {abertura && <p className="lv-abertura">{abertura}</p>}
-        {children}
-      </div>
+      {lateral ? (
+        <div className="lv-topo-inner pg-topo-duplo">
+          <div className="lv-topo-copy">{conteudo}</div>
+          {lateral}
+        </div>
+      ) : (
+        <div className="pg-topo-inner">{conteudo}</div>
+      )}
     </section>
   );
 }
 
-type Fundo = "claro" | "branco" | "escuro" | "petroleo" | "verde";
+type Fundo = "claro" | "branco" | "escuro" | "petroleo" | "verde" | "degrade";
 
 /** Seção com fundo da marca e conteúdo centralizado */
 export function Secao({
   id,
   fundo = "claro",
   estreita = false,
+  subtituloNeon = false,
   children,
 }: {
   id: string;
   fundo?: Fundo;
   /** Coluna de leitura (textos longos) */
   estreita?: boolean;
+  /** Subtítulo manuscrito em verde neon */
+  subtituloNeon?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={`lv-secao lv-${fundo}`}
+      className={`lv-secao lv-${fundo}${subtituloNeon ? " lv-sub-neon" : ""}`}
       // O Verde Pura leva o padrão de "P" bem suave (ver LojaVirtual.css)
       style={fundo === "verde" ? { ["--lv-padrao" as string]: `url(${asset("/padrao-p.webp")})` } : undefined}
     >
@@ -204,7 +221,7 @@ export function Faq({
   intro?: string;
 }) {
   return (
-    <section id="faq" className="lv-secao lv-claro">
+    <section id="faq" className="lv-secao lv-claro lv-sub-neon">
       <div className="lv-container lv-faq">
         <div>
           <Titulo subtitulo={subtitulo}>{titulo}</Titulo>

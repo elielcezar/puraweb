@@ -7,7 +7,7 @@ export const projetosPorId = (ids: string[]): PortfolioItem[] =>
   ids.map((id) => portfolioItems.find((item) => item.id === id)).filter((item): item is PortfolioItem => !!item);
 
 /** Cartão de projeto: miniatura, categoria, nome, o que foi feito e o link do site no ar */
-function CartaoProjeto({ item, comoTitulo: Titulo }: { item: PortfolioItem; comoTitulo: "h2" | "h3" }) {
+function CartaoProjeto({ item }: { item: PortfolioItem }) {
   return (
     <article className="lv-loja">
       <Image
@@ -20,7 +20,7 @@ function CartaoProjeto({ item, comoTitulo: Titulo }: { item: PortfolioItem; como
       />
       <div className="lv-loja-texto">
         <p className="lv-loja-categoria">{item.category}</p>
-        <Titulo className="lv-loja-nome">{item.title}</Titulo>
+        <h3 className="lv-loja-nome">{item.title}</h3>
         <p>{descricaoTexto(item)}</p>
         {item.link ? (
           <a href={item.link} target="_blank" rel="noopener noreferrer" className="lv-loja-link">
@@ -34,23 +34,12 @@ function CartaoProjeto({ item, comoTitulo: Titulo }: { item: PortfolioItem; como
   );
 }
 
-/**
- * Grade de projetos. `comoTitulo` é o nível do nome de cada projeto: h2 quando
- * a lista é o conteúdo principal da página, h3 quando fica dentro de uma seção.
- */
-export function GradeProjetos({
-  itens,
-  tresColunas = false,
-  comoTitulo = "h3",
-}: {
-  itens: PortfolioItem[];
-  tresColunas?: boolean;
-  comoTitulo?: "h2" | "h3";
-}) {
+/** Grade de projetos em duas colunas, dentro de uma seção */
+export function GradeProjetos({ itens }: { itens: PortfolioItem[] }) {
   return (
-    <div className={tresColunas ? "lv-lojas pg-grade-3" : "lv-lojas"}>
+    <div className="lv-lojas">
       {itens.map((item) => (
-        <CartaoProjeto key={item.id} item={item} comoTitulo={comoTitulo} />
+        <CartaoProjeto key={item.id} item={item} />
       ))}
     </div>
   );

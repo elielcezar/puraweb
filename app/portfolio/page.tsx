@@ -3,19 +3,18 @@ import { SITE_URL, breadcrumbLd, paginaMetadata } from "@/lib/seo";
 import { portfolioItems } from "@/lib/portfolio";
 import {
   BotaoLink,
-  BotaoWhatsapp,
   ChamadaFinal,
-  LinksRelacionados,
   PaginaInterna,
-  Secao,
   Topo,
 } from "@/components/Paginas/blocos";
-import { GradeProjetos } from "@/components/Paginas/Projetos";
+import FormularioConversa from "@/components/FormularioConversa";
+import Portfolio from "@/components/Portfolio/Portfolio";
 
 /**
- * Portfólio (/portfolio/): todos os projetos de lib/portfolio.ts, com o texto
- * de cada um no HTML. É a base para páginas de projeto (/portfolio/<projeto>/)
- * no futuro, que podem sair da mesma lista com generateStaticParams.
+ * Portfólio (/portfolio/): o carrossel da home com todos os projetos de
+ * lib/portfolio.ts e o texto de cada um no HTML. É a base para páginas de
+ * projeto (/portfolio/<projeto>/) no futuro, que podem sair da mesma lista com
+ * generateStaticParams.
  */
 
 const CAMINHO = "/portfolio/";
@@ -59,6 +58,12 @@ export default function PortfolioPage() {
     <PaginaInterna jsonLd={jsonLd}>
       <Topo
         subtitulo="Portfólio"
+        lateral={
+          <FormularioConversa
+            saudacao="Olá! Vi o portfólio da Pura Web."
+            local="formulario-topo"
+          />
+        }
         titulo={
           <>
             Projetos que <span className="lv-destaque">falam por nós</span>
@@ -67,26 +72,11 @@ export default function PortfolioPage() {
         abertura="Quase 20 anos criando sites, landing pages, lojas online e sistemas, de pequenas empresas a grandes marcas. Aqui estão alguns dos projetos e o que a gente fez em cada um."
       >
         <div className="pg-acoes">
-          <BotaoWhatsapp mensagem={MENSAGEM}>Quero uma simulação grátis</BotaoWhatsapp>
           <BotaoLink href="/precos/">Ver preços e planos</BotaoLink>
         </div>
       </Topo>
 
-      <Secao id="projetos" fundo="branco">
-        <GradeProjetos itens={portfolioItems} tresColunas comoTitulo="h2" />
-      </Secao>
-
-      <Secao id="servicos" fundo="claro">
-        <LinksRelacionados
-          titulo="O que a gente faz"
-          itens={[
-            { texto: "Criação de sites", href: "/criacao-de-sites/" },
-            { texto: "Criação de landing page", href: "/landing-page/" },
-            { texto: "Loja online", href: "/loja-online/" },
-            { texto: "Preços", href: "/precos/" },
-          ]}
-        />
-      </Secao>
+      <Portfolio />
 
       <ChamadaFinal
         subtitulo="E o seu?"

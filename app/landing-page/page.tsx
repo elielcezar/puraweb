@@ -9,13 +9,13 @@ import {
   Cartoes,
   ChamadaFinal,
   Faq,
-  LinksRelacionados,
   PaginaInterna,
   Passos,
   Secao,
   Titulo,
   Topo,
 } from "@/components/Paginas/blocos";
+import FormularioConversa from "@/components/FormularioConversa";
 import { GradeProjetos, projetosPorId } from "@/components/Paginas/Projetos";
 
 /**
@@ -162,6 +162,13 @@ export default function LandingPagePage() {
     <PaginaInterna jsonLd={jsonLd}>
       <Topo
         subtitulo="Quer mais contatos?"
+        lateral={
+          <FormularioConversa
+            saudacao="Olá! Vim pela página de landing page da Pura Web."
+            inicial="landing"
+            local="formulario-topo"
+          />
+        }
         titulo={
           <>
             A gente cria a sua <span className="lv-destaque">landing page</span>
@@ -173,7 +180,6 @@ export default function LandingPagePage() {
           Landing pages a partir de <strong>R$ 490,00</strong>
         </p>
         <div className="pg-acoes">
-          <BotaoWhatsapp mensagem={MENSAGEM}>Quero a simulação da minha página</BotaoWhatsapp>
           <BotaoLink href="/precos/">Ver preços e planos</BotaoLink>
         </div>
       </Topo>
@@ -194,7 +200,7 @@ export default function LandingPagePage() {
         </div>
       </Secao>
 
-      <Secao id="landing-ou-site" fundo="branco">
+      <Secao id="landing-ou-site" fundo="branco" subtituloNeon>
         <Cabeca subtitulo="Landing page ou site?">Qual é o seu caso</Cabeca>
         <div className="pg-tabela-janela">
           <table className="pg-tabela">
@@ -240,15 +246,15 @@ export default function LandingPagePage() {
         </div>
       </Secao>
 
-      <Secao id="projetos" fundo="branco">
+      <Secao id="projetos" fundo="branco" subtituloNeon>
         <Cabeca subtitulo="Landing pages que criamos">Projetos que falam por nós</Cabeca>
-        <GradeProjetos itens={projetosPorId(["fora", "task"])} />
+        <GradeProjetos itens={projetosPorId(["fora", "task", "saturnv", "oceanico"])} />
         <p className="lv-apoio">
           Veja outros trabalhos no <a href={asset("/portfolio/")} className="lv-loja-link">portfólio</a>.
         </p>
       </Secao>
 
-      <Secao id="preco" fundo="verde">
+      <Secao id="preco" fundo="degrade">
         <div className="lv-preco">
           <Titulo subtitulo="Quanto custa?">Landing pages a partir de R$ 490,00</Titulo>
           <p className="lv-preco-destaque">Pagamento único pela criação, em até 12x sem juros no cartão.</p>
@@ -266,19 +272,6 @@ export default function LandingPagePage() {
       </Secao>
 
       <Faq itens={PERGUNTAS} />
-
-      <Secao id="outros-servicos" fundo="claro">
-        <LinksRelacionados
-          titulo="Veja também"
-          itens={[
-            { texto: "Criação de sites", href: "/criacao-de-sites/" },
-            { texto: "Loja online", href: "/loja-online/" },
-            { texto: "Preços", href: "/precos/" },
-            { texto: "Diagnóstico grátis do seu site", href: "/diagnostico/" },
-            { texto: "Portfólio", href: "/portfolio/" },
-          ]}
-        />
-      </Secao>
 
       <ChamadaFinal
         subtitulo="Bora começar?"

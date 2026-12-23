@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Globe, LayoutTemplate, Search, Share2, Smartphone, Wrench } from "lucide-react";
-import { asset, whatsappLink } from "@/lib/contact";
+import { asset } from "@/lib/contact";
 import { breadcrumbLd, paginaMetadata, servicoLd } from "@/lib/seo";
 import {
   BotaoLink,
@@ -14,6 +14,7 @@ import {
   Secao,
   Titulo,
 } from "@/components/Paginas/blocos";
+import FormularioConversa from "@/components/FormularioConversa";
 import Hero from "@/components/Hero";
 import Credibility from "@/components/Credibility";
 import Prevention from "@/components/Prevention";
@@ -183,30 +184,15 @@ export default function CriacaoDeSitesPage() {
             botão de WhatsApp. Você vê a simulação antes de pagar. <strong>Sites a partir de R$ 490,00.</strong>
           </>
         }
-        whatsappHref={whatsappLink(MENSAGEM)}
+        lateral={
+          <FormularioConversa
+            saudacao="Olá! Vim pela página de criação de sites da Pura Web."
+            local="formulario-topo"
+          />
+        }
       />
 
       <Credibility />
-
-      <Secao id="para-quem" fundo="claro">
-        <div className="lv-para-quem">
-          <Titulo subtitulo="Para quem é">Seu negócio, com um endereço na internet</Titulo>
-          <div className="lv-para-quem-texto">
-            <p>
-              Antes de fechar negócio, o cliente pesquisa o nome da sua empresa no Google. O site é o que ele encontra: é
-              ele que mostra quem você é, o que faz e como chamar.
-            </p>
-            <p>
-              A Pura Web cria sites para pequenas e médias empresas e profissionais liberais: salões, clínicas,
-              escritórios, restaurantes, oficinas, imobiliárias, academias e lojas.
-            </p>
-            <p className="lv-nota">
-              Nos construtores de site do tipo faça você mesmo, quem monta e mantém o site é você. Aqui a gente monta
-              tudo, e você paga a criação uma vez só.
-            </p>
-          </div>
-        </div>
-      </Secao>
 
       <Secao id="entrega" fundo="escuro">
         <Cabeca subtitulo="O que vem no seu site">Pronto para receber clientes</Cabeca>

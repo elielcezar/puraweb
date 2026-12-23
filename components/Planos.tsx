@@ -200,7 +200,8 @@ export function PlanosSiteNovo() {
   );
 }
 
-export default function Planos() {
+/** Os dois blocos de preços; com `soSiteNovo`, só o primeiro (a home usa PlanosSiteExistente no lugar do outro) */
+export default function Planos({ soSiteNovo = false }: { soSiteNovo?: boolean }) {
   return (
     <>
       <Bloco
@@ -212,15 +213,17 @@ export default function Planos() {
         termo="pacote"
         planos={PLANOS_SITE_NOVO}
       />
-      <Bloco
-        id="planos-site-existente"
-        tituloId="pw-pl-titulo-existente"
-        fundo="verde"
-        script="Para você que"
-        titulo="já tem um site"
-        termo="plano"
-        planos={PLANOS_SITE_EXISTENTE}
-      />
+      {!soSiteNovo && (
+        <Bloco
+          id="planos-site-existente"
+          tituloId="pw-pl-titulo-existente"
+          fundo="verde"
+          script="Para você que"
+          titulo="já tem um site"
+          termo="plano"
+          planos={PLANOS_SITE_EXISTENTE}
+        />
+      )}
     </>
   );
 }
